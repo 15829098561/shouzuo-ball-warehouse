@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f7a8c4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="球仓库">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<title>手作球小仓库</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fff7fa;--line:#f3e2ea;--ink:#3d2c35;--ink2:#917d8a;--ink3:#bda9b5;--pink:#f27fa5;--pink-d:#e8608f;--pink-l:#fde7ef;--pink-ll:#fff2f7;--red:#e05a5a;--sh:0 2px 12px rgba(230,120,160,.1)}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0}
+#app{max-width:580px;margin:0 auto;min-height:100vh;padding-bottom:90px}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,247,250,.94);backdrop-filter:blur(12px);padding:12px 16px 8px}
+.tr{display:flex;align-items:center;gap:10px}
+.brand{font-size:19px;font-weight:800;flex:1}
+.brand small{font-size:11px;color:var(--ink3);font-weight:400;margin-left:4px}
+.ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--sh);color:var(--ink2);flex:none;font-size:15px}
+.search{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:0 12px;height:38px;box-shadow:var(--sh)}
+.search input{flex:1;border:none;outline:none;background:transparent;min-width:0}
+.dims{display:flex;gap:8px;margin:10px 0 12px}
+.dim{flex:1;height:40px;border-radius:13px;background:#fff;color:var(--ink2);font-size:13px;box-shadow:var(--sh)}
+.dim.on{background:linear-gradient(135deg,#f78bb0,#e8608f);color:#fff;font-weight:700}
+.sum{display:flex;gap:8px;margin-bottom:12px}
+.sum div{flex:1;background:var(--pink-ll);border-radius:14px;padding:10px 4px;text-align:center;min-width:0}
+.sum b{display:block;font-size:15px;color:var(--pink-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum span{font-size:10px;color:var(--ink2)}
+.group{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--sh)}
+.gic{width:42px;height:42px;border-radius:12px;background:var(--pink-l);display:grid;place-items:center;font-size:18px;flex:none}
+.gmain{flex:1;min-width:0}
+.gname{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsub{font-size:11px;color:var(--ink2)}
+.gamt{font-size:13px;color:var(--pink-d);font-weight:700}
+.wall{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--sh);position:relative}
+.cover{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--pink-ll)}
+.cover-ph{width:100%;aspect-ratio:1/1;background:linear-gradient(135deg,#fde7ef,#fff2f7);display:grid;place-items:center;font-size:30px;color:#f0b8cd}
+.cinfo{padding:8px 10px 10px}
+.cname{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cstore{font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{position:absolute;top:8px;left:8px;font-size:10px;padding:2px 7px;border-radius:8px;font-weight:700}
+.alert{position:absolute;top:8px;right:8px;font-size:10px;padding:2px 7px;border-radius:8px;font-weight:700}
+.fav{position:absolute;bottom:8px;right:8px;font-size:13px;color:#e8608f}
+.order{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--sh)}
+.ohead{display:flex;justify-content:space-between;align-items:center}
+.ostore{font-weight:800;font-size:14px}
+.odate{font-size:11px;color:var(--ink3)}
+.ometa{display:flex;gap:10px;font-size:11px;color:var(--ink2);margin:6px 0 8px;flex-wrap:wrap}
+.ometa b{color:var(--pink-d)}
+.ballrow{display:flex;align-items:center;gap:10px;padding:7px;border-radius:12px;background:var(--pink-ll);margin-bottom:7px}
+.bthumb{width:52px;height:52px;border-radius:11px;object-fit:cover;background:#fff;flex:none;display:grid;place-items:center;font-size:20px;color:#f0b8cd;overflow:hidden}
+.bthumb img{width:100%;height:100%;object-fit:cover}
+.bmain{flex:1;min-width:0}
+.bname{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsub{font-size:10px;color:var(--ink2);margin-top:2px}
+.pill{font-size:10px;padding:2px 7px;border-radius:8px;font-weight:700;flex:none}
+.mini{height:30px;padding:0 12px;border-radius:9px;background:var(--pink-l);color:var(--pink-d);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.mini.gray{background:#f2eef0;color:var(--ink2)}
+.back{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.gtitle{font-size:15px;font-weight:800;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec{font-size:13px;font-weight:800;margin:14px 0 8px}
+.empty{text-align:center;padding:48px 20px;color:var(--ink2)}
+.empty .big{font-size:44px}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:580px;margin:0 auto;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:center;padding-bottom:env(safe-area-inset-bottom);height:calc(64px + env(safe-area-inset-bottom))}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--ink3);padding:6px 0}
+.tab span{font-size:20px;line-height:1}
+.tab.on{color:var(--pink-d);font-weight:800}
+.tab.plus{flex:none;width:64px}
+.tab.plus span{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#f78bb0,#e8608f);color:#fff;font-size:26px;display:grid;place-items:center;margin-top:-22px;box-shadow:0 6px 18px rgba(232,96,143,.4)}
+.mask{position:fixed;inset:0;background:rgba(60,40,50,.4);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:580px;max-height:92vh;background:var(--bg);border-radius:22px 22px 0 0;display:flex;flex-direction:column}
+.shead{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.stitle{font-size:16px;font-weight:800;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbody{flex:1;overflow-y:auto;padding:0 16px 16px}
+.sfoot{display:flex;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.btn{height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex:1}
+.btn.p{background:linear-gradient(135deg,#f78bb0,#e8608f);color:#fff}
+.btn.g{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.btn.d{background:#fff;color:var(--red);border:1px solid #f6d6d6}
+.row{display:flex;gap:10px}
+.f{margin-bottom:12px;min-width:0}
+.f label{display:block;font-size:11px;color:var(--ink2);margin-bottom:4px;font-weight:600}
+.inp{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 12px;outline:none;font-size:14px;min-width:0}
+.inp.warn{background:#fffaf0;border-color:#f1d3a2}
+textarea.inp{height:auto;min-height:84px;padding:10px 12px;line-height:1.6}
+select.inp{appearance:none;-webkit-appearance:none}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.hint{font-size:11px;color:var(--ink3);line-height:1.7;margin:6px 0}
+.bit{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:var(--sh)}
+.bhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bidx{width:22px;height:22px;border-radius:50%;background:var(--pink-l);color:var(--pink-d);font-size:11px;display:grid;place-items:center;font-weight:800;flex:none}
+.bslot{width:58px;height:58px;border-radius:12px;background:var(--pink-ll);border:1.5px dashed #e6c8d6;display:grid;place-items:center;flex:none;overflow:hidden;color:#e0a8bf;font-size:10px;text-align:center;line-height:1.3}
+.bslot img{width:100%;height:100%;object-fit:cover}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:5px 11px;border-radius:20px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.tag.on{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+.photos{display:flex;gap:8px;flex-wrap:wrap}
+.padd{width:56px;height:56px;border-radius:12px;border:1.5px dashed #e6c8d6;display:grid;place-items:center;color:#e0a8bf;font-size:20px;background:#fff}
+.pthumb{width:56px;height:56px;border-radius:12px;background-size:cover;background-position:center;position:relative;background-color:var(--pink-ll)}
+.pthumb button{position:absolute;top:-5px;right:-5px;width:20px;height:20px;border-radius:50%;background:#e05a5a;color:#fff;font-size:12px;display:grid;place-items:center}
+.kv{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv span{color:var(--ink2);width:74px;flex:none;font-size:12px}
+.kv b{flex:1;font-weight:600;word-break:break-word}
+.panel{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)}
+.panel h4{margin:0 0 10px;font-size:13px;font-weight:800}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.stat .k{font-size:11px;color:var(--ink2)}
+.stat .v{font-size:20px;font-weight:800;color:var(--pink-d)}
+.stat .v.s{font-size:15px}
+.stat .sub{font-size:10px;color:var(--ink3)}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px}
+.bl{width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.bt{flex:1;height:8px;background:var(--pink-ll);border-radius:4px;overflow:hidden}
+.bf{height:100%;background:linear-gradient(90deg,#f7a8c4,#e8608f);border-radius:4px}
+.bv{width:64px;text-align:right;font-weight:600;font-size:11px}
+.mchart{display:flex;align-items:flex-end;gap:6px;height:80px;padding-top:8px}
+.mcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.mbar{width:100%;background:linear-gradient(180deg,#f7a8c4,#e8608f);border-radius:5px 5px 0 0;min-height:3px}
+.mlabel{font-size:9px;color:var(--ink3)}
+.calcbox{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:var(--sh)}
+.ctitle{font-size:12px;font-weight:800;color:var(--pink-d);margin-bottom:8px}
+.cout{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:var(--sh)}
+.cline{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;border-bottom:1px dashed var(--line)}
+.cline b{color:var(--pink-d)}
+.cbest{background:linear-gradient(135deg,#f78bb0,#e8608f);color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:800;margin-top:10px}
+.tool{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)}
+.ttitle{font-size:13px;font-weight:800;margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(16px);background:rgba(61,44,53,.92);color:#fff;padding:10px 18px;border-radius:22px;font-size:13px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:80vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#undo{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(16px);background:rgba(61,44,53,.94);color:#fff;padding:8px 8px 8px 16px;border-radius:24px;font-size:13px;z-index:91;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:.25s}
+#undo.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#undo button{background:var(--pink);color:#fff;padding:5px 14px;border-radius:18px;font-size:12px;font-weight:800}
+#viewer{position:fixed;inset:0;background:rgba(20,10,16,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+#viewer.show{display:flex}
+#viewer img{max-width:100%;max-height:100%}
+.pnav{display:flex;gap:8px;overflow-x:auto;padding:8px 0;margin-bottom:10px}
+.pnav img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;border:2px solid transparent}
+.pnav img.on{border-color:var(--pink)}
+.otabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+.otab{flex:none;padding:6px 14px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--ink2);font-weight:600}
+.otab.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.selllist{max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff}
+.sellrow{display:flex;align-items:center;gap:8px;padding:8px 6px;font-size:13px}
+.sellrow input{width:18px;height:18px;accent-color:var(--pink-d)}
+.sellrow span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ocrLoading{position:fixed;inset:0;background:rgba(60,40,50,.55);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+#ocrLoading .card{background:#fff;border-radius:22px;padding:36px 24px;text-align:center;max-width:340px;width:100%}
+#ocrLoading .spin{width:48px;height:48px;border:4px solid var(--pink-l);border-top-color:var(--pink);border-radius:50%;margin:0 auto 18px;animation:spin 1s linear infinite}
+#ocrLoading .msg{font-size:15px;font-weight:700;margin-bottom:8px}
+#ocrLoading .sub{font-size:12px;color:var(--ink3);line-height:1.7;margin-bottom:18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cropwrap{position:relative;display:inline-block;max-width:100%;margin:8px auto;touch-action:none;user-select:none}
+.cropwrap img{display:block;max-width:100%;height:auto;pointer-events:none}
+.cropbox{position:absolute;border:2px solid var(--pink-d);background:rgba(232,96,143,.15);box-shadow:0 0 0 9999px rgba(0,0,0,.35);pointer-events:none;display:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top" class="top"></header>
+  <main id="view"></main>
+</div>
+<nav id="tabs"></nav>
+<div id="host"></div>
+<div id="toast"></div>
+<div id="undo"></div>
+<div id="viewer"><img id="vimg" alt=""></div>
+<script>
+var DEFAULT_API_KEY='';
+var VER='v2.7';
+var STATUSES=['预售中','未拆封','已拆封','保存良好','已出'];
+var TYPES=['正价球','福利球','回购礼','满赠球','配件'];
+var MATERIALS=['硅胶','TPE/TPR','麦芽糖凝胶','颗粒内馅','流沙亮片','粘土混合','果冻蜡','其他'];
+var REF={'硅胶':180,'TPE/TPR':90,'麦芽糖凝胶':60,'颗粒内馅':120,'流沙亮片':150,'粘土混合':45,'果冻蜡':30,'其他':90};
+var BASE_TAGS=['有亮片','有砂糖','想玩','底胶球','蒸发快','胶感球'];
+var FILL_WORDS=['PP棉','棉花','雪豆','泡沫粒','麦芽糖凝胶','流沙硅油闪片','米粒','彩豆','豆豆','沙','凝胶','PP 棉','年糕底','软乳酪'];
+var SC={'预售中':['#c07a12','#fdf3e0'],'未拆封':['#3f6fd8','#e8f0fd'],'已拆封':['#2f8f60','#e6f6ee'],'保存良好':['#7a6572','#f2eef0'],'已出':['#a896a0','#f4f0f2']};
+var MODEL_LIST=['Qwen/Qwen2.5-VL-7B-Instruct','THUDM/glm-4v-9b','Qwen/Qwen2.5-VL-32B-Instruct','Qwen/Qwen2.5-VL-72B-Instruct','Qwen/Qwen2-VL-7B-Instruct','Qwen/Qwen2-VL-72B-Instruct','deepseek-ai/deepseek-vl2','Pro/deepseek-ai/deepseek-vl2','PaddlePaddle/PaddleOCR-VL-1.5','deepseek-ai/DeepSeek-OCR'];
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function uid(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){n=Number(n)||0;var s=(Math.round(n*100)/100).toFixed(2);s=s.replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');return '¥'+s}
+function num(v,d){var n=parseFloat(v);return isFinite(n)?n:(d||0)}
+function r2(n){return Math.round((Number(n)||0)*100)/100}
+function cday(s){if(!s)return '';var d=new Date(s+'T00:00:00');if(isNaN(d))return s;return (d.getMonth()+1)+'月'+d.getDate()+'日'}
+function cmonth(s){if(!s)return '';var d=new Date(s+'-01T00:00:00');if(isNaN(d))return s;return d.getFullYear()+'年'+(d.getMonth()+1)+'月'}
+var tTimer;
+function toast(m){var e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(function(){e.classList.remove('show')},2600)}
+function showUndo(m){var e=$('#undo');e.innerHTML='<span>'+m+'</span><button data-act="undo">撤销</button>';e.classList.add('show')}
+function hideUndo(){$('#undo').classList.remove('show')}
+
+var DB='handball-vault',VERDB=3,STORE='items',LS='handball-items-v3',db=null,useLS=false;
+function openDB(){if(!('indexedDB' in window)){useLS=true;return Promise.resolve()}return new Promise(function(resolve){var done=false;function finish(){if(!done){done=true;resolve()}}try{var req=indexedDB.open(DB,VERDB);req.onupgradeneeded=function(e){var d=e.target.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'})};req.onsuccess=function(){db=req.result;finish()};req.onerror=function(){useLS=true;finish()};req.onblocked=function(){useLS=true;finish()};setTimeout(function(){if(!done){useLS=true;finish()}},2000)}catch(e){useLS=true;finish()}})}
+function lsAll(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}}
+function lsSave(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){toast('存储空间不足')}}
+function allItems(){if(useLS||!db)return Promise.resolve(lsAll());return new Promise(function(res,rej){var tx=db.transaction(STORE,'readonly'),r=tx.objectStore(STORE).getAll();r.onsuccess=function(){res(r.result||[])};r.onerror=function(){rej(r.error)}})}
+function putItem(it){if(useLS||!db){var a=lsAll(),i=a.findIndex(function(x){return x.id===it.id});if(i>=0)a[i]=it;else a.push(it);lsSave(a);return Promise.resolve()}return new Promise(function(res,rej){var tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(it);tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})}
+function putMany(arr){if(!arr.length)return Promise.resolve();if(useLS||!db){var a=lsAll();arr.forEach(function(it){var i=a.findIndex(function(x){return x.id===it.id});if(i>=0)a[i]=it;else a.push(it)});lsSave(a);return Promise.resolve()}return new Promise(function(res,rej){var tx=db.transaction(STORE,'readwrite'),os=tx.objectStore(STORE);arr.forEach(function(it){os.put(it)});tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})}
+function delItems(ids){if(useLS||!db){var a=lsAll().filter(function(x){return ids.indexOf(x.id)<0});lsSave(a);return Promise.resolve()}return new Promise(function(res,rej){var tx=db.transaction(STORE,'readwrite'),os=tx.objectStore(STORE);ids.forEach(function(id){os.delete(id)});tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})}
+function clearAll(){if(useLS||!db){lsSave([]);return Promise.resolve()}return new Promise(function(res,rej){var tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})}
+
+var S={view:'home',items:[],dim:'store',homeMode:'group',group:null,status:'',tag:'',kw:'',sort:'recent',favOnly:false,sheet:null,sell:null,ocr:null,rawFix:null,undo:null,crop:null,cfg:{key:DEFAULT_API_KEY||'',model:'',ocrMode:'auto'}};
+window._ocrImg=null;
+try{var saved=JSON.parse(localStorage.getItem('hb-sf-cfg')||'{}');if(saved.key)S.cfg.key=saved.key;if(saved.model)S.cfg.model=saved.model;if(saved.ocrMode)S.cfg.ocrMode=saved.ocrMode}catch(e){}
+function saveCfg(){try{localStorage.setItem('hb-sf-cfg',JSON.stringify(S.cfg))}catch(e){}}
+function isBall(it){return it.type!=='配件'}
+function ordersOf(items){var m={};items.forEach(function(it){var k=it.orderId||('solo-'+it.id);if(!m[k])m[k]=[];m[k].push(it)});var out=[];Object.keys(m).forEach(function(k){var arr=m[k],first=arr[0],balls=arr.filter(isBall);var qty=balls.reduce(function(s,x){return s+(Number(x.qty)||0)},0);var sum=arr.reduce(function(s,x){return s+(Number(x.unitPrice)||0)*(Number(x.qty)||0)},0);var paid=(first.orderPaid!=null&&first.orderPaid!=='')?Number(first.orderPaid):sum;var hasAcc=arr.some(function(x){return !isBall(x)});var accQty=arr.filter(function(x){return !isBall(x)}).reduce(function(s,x){return s+(Number(x.qty)||0)},0);out.push({key:k,orderId:first.orderId||k,store:first.store||'未填店铺',buyDate:first.buyDate||'',paid:r2(paid),qty:qty,avg:qty>0?r2(paid/qty):0,items:arr,hasAcc:hasAcc,accQty:accQty})});return out}
+function stats(items){var os=ordersOf(items),totalPaid=r2(os.reduce(function(s,o){return s+o.paid},0));var totalBalls=items.filter(isBall).reduce(function(s,x){return s+(Number(x.qty)||0)},0);var onHand=items.filter(function(x){return isBall(x)&&x.status!=='已出'}).reduce(function(s,x){return s+(Number(x.qty)||0)},0);var refund=r2(items.filter(function(x){return x.status==='已出'}).reduce(function(s,x){return s+(Number(x.sellPrice)||0)},0));var net=r2(totalPaid-refund),histAvg=totalBalls>0?r2(totalPaid/totalBalls):0;var onHandPaid=r2(os.reduce(function(s,o){var hq=o.items.filter(isBall).filter(function(x){return x.status!=='已出'}).reduce(function(a,x){return a+(Number(x.qty)||0)},0);return s+(o.qty>0?o.paid*(hq/o.qty):0)},0));var onHandAvg=onHand>0?r2(onHandPaid/onHand):0;return {totalPaid:totalPaid,totalBalls:totalBalls,onHand:onHand,refund:refund,net:net,histAvg:histAvg,onHandAvg:onHandAvg}}
+function ageDays(it){var base=(it.status==='已拆封'||it.status==='保存良好')?(it.sealedAt||it.buyDate):it.buyDate;if(!base)return 0;var d=new Date(base+'T00:00:00');return isNaN(d)?0:Math.max(0,Math.floor((Date.now()-d.getTime())/86400000))}
+function refDays(it){return Number(it.referenceDays)||REF[it.material]||90}
+function alertOf(it){if(it.status==='已出')return null;var left=refDays(it)-ageDays(it);if(left<=0)return {level:'over',short:'超期',left:left};if(left<=15)return {level:'soon',short:'临期',left:left};return {level:'ok',short:'',left:left}}
+function allTags(){var s=BASE_TAGS.slice();S.items.forEach(function(it){(it.tags||[]).forEach(function(t){if(s.indexOf(t)<0)s.push(t)})});return s}
+function shopsRecent(){var m={};S.items.forEach(function(it){if(!it.store)return;var d=it.buyDate||'';if(!m[it.store]||d>m[it.store])m[it.store]=d});return Object.keys(m).sort(function(a,b){return (m[b]||'').localeCompare(m[a]||'')})}
+function filtered(){return S.items.filter(function(it){if(S.status&&it.status!==S.status)return false;if(S.tag&&(it.tags||[]).indexOf(S.tag)<0)return false;if(S.favOnly&&!it.fav)return false;if(S.kw){var k=S.kw.toLowerCase();var hay=[it.name,it.store,it.note,it.filling,it.material,it.category].concat(it.tags||[]).join(' ').toLowerCase();if(hay.indexOf(k)<0)return false}return true})}
+function groups(arr){var m={};arr.forEach(function(it){var k,name,ic;if(S.dim==='store'){name=it.store||'未填店铺';k='s:'+name;ic='🏠'}else if(S.dim==='month'){var mm=(it.buyDate||'').slice(0,7);name=mm?cmonth(mm+'-01'):'未知时间';k='m:'+mm;ic='📅'}else{name=it.filling||'未填';k='f:'+name;ic='🧶'}if(!m[k])m[k]={key:k,name:name,ic:ic,items:[]};m[k].items.push(it)});var out=Object.keys(m).map(function(k){return m[k]});out.forEach(function(g){var os=ordersOf(g.items);g.orders=os.length;g.qty=g.items.filter(isBall).reduce(function(s,x){return s+(Number(x.qty)||0)},0);g.amt=r2(os.reduce(function(s,o){return s+o.paid},0))});if(S.sort==='price')out.sort(function(a,b){return b.amt-a.amt});else out.sort(function(a,b){var da=Math.max.apply(null,a.items.map(function(x){return x.buyDate||''}));var db=Math.max.apply(null,b.items.map(function(x){return x.buyDate||''}));return db.localeCompare(da)});return out}
+function recommend(arr){var a=arr.filter(function(it){return isBall(it)&&it.status!=='已出'});var scored=a.map(function(it){var al=alertOf(it);var rank=al?(al.level==='over'?0:al.level==='soon'?1:2):3;return {it:it,rank:rank,age:ageDays(it)}});scored.sort(function(x,y){return x.rank-y.rank||y.age-x.age});return scored.filter(function(x){return x.rank<=1}).map(function(x){return x.it})}
+
+function render(){var v=$('#view');if(S.view==='home')v.innerHTML=homeHTML();else if(S.view==='bills')v.innerHTML=billsHTML();else if(S.view==='calc')v.innerHTML=calcHTML();else v.innerHTML=toolsHTML();renderTop();renderTabs()}
+function renderTop(){var t=$('#top');if(S.view==='home'){t.innerHTML='<div class="tr"><div class="brand">手作球小仓库<small>v'+VER+'</small></div><button class="ib" data-act="about">?</button></div><div class="tr" style="margin-top:8px"><div class="search"><span>🔍</span><input id="kw" placeholder="搜球名/店铺/标签" value="'+esc(S.kw)+'"></div><button class="ib" data-act="homeMode">'+(S.homeMode==='group'?'▦':'☰')+'</button><button class="ib" data-act="filter">⚙</button></div>'}else{var names={bills:'账单',calc:'算一算',tools:'工具'};t.innerHTML='<div class="tr"><div class="brand">'+(names[S.view]||'')+'</div><button class="ib" data-act="about">?</button></div>'}}
+function renderTabs(){var arr=[{v:'home',i:'🏠',l:'球仓'},{v:'bills',i:'📊',l:'账单'},{v:'__',i:'＋',l:''},{v:'calc',i:'🧮',l:'算一算'},{v:'tools',i:'🧰',l:'工具'}];$('#tabs').innerHTML=arr.map(function(x){if(x.v==='__')return '<button class="tab plus" data-act="newOrder"><span>＋</span></button>';return '<button class="tab '+(S.view===x.v?'on':'')+'" data-act="view" data-v="'+x.v+'"><span>'+x.i+'</span><i>'+x.l+'</i></button>'}).join('')}
+function dimBtn(v,l){return '<button class="dim '+(S.dim===v?'on':'')+'" data-act="dim" data-v="'+v+'">'+l+'</button>'}
+function homeHTML(){var arr=filtered(),st=stats(S.items);if(S.group){var gs=groups(arr).filter(function(g){return g.key===S.group});if(gs.length){var g=gs[0];var inner=(S.dim==='filling')?'<div class="wall">'+g.items.map(cardHTML).join('')+'</div>':ordersOf(g.items).sort(function(a,b){return (b.buyDate||'').localeCompare(a.buyDate||'')}).map(orderHTML).join('');return '<div class="back"><button class="mini" data-act="back">← 返回</button><span class="gtitle">'+esc(g.name)+'</span></div>'+inner}S.group=null}var gs2=groups(arr),rec=recommend(arr),h=[];h.push('<div class="sum"><div><b>'+st.totalBalls+'</b><span>累计颗数</span></div><div><b>'+st.onHand+'</b><span>在手</span></div><div><b>'+money(st.net)+'</b><span>净花费</span></div><div><b>'+money(st.refund)+'</b><span>回血</span></div></div>');h.push('<div class="dims">'+dimBtn('store','🏠 店铺')+dimBtn('month','📅 时间')+dimBtn('filling','🧶 填充物')+'</div>');if(rec.length)h.push('<div class="sec">先玩这几颗</div><div class="wall">'+rec.slice(0,4).map(cardHTML).join('')+'</div>');if(S.homeMode==='wall'){h.push('<div class="sec">全部球卡</div>');if(arr.length)h.push('<div class="wall">'+arr.filter(isBall).map(cardHTML).join('')+'</div>');else h.push('<div class="empty"><div class="big">🧶</div><h3>还没有球</h3><p>点底部粉色加号记第一笔。<br>数据只存在这台手机里。</p></div>')}else{if(!gs2.length){if(!S.items.length)h.push('<div class="empty"><div class="big">🧶</div><h3>还没有球</h3><p>点底部粉色加号记第一笔。<br>数据只存在这台手机里。</p></div>');else h.push('<div class="empty"><div class="big">🔍</div><h3>没有找到</h3><p>换个关键词或清掉筛选</p></div>')}else{h.push('<div class="sec">分组</div>');h.push(gs2.map(function(g){return '<div class="group" data-act="group" data-key="'+esc(g.key)+'"><div class="gic">'+g.ic+'</div><div class="gmain"><div class="gname">'+esc(g.name)+'</div><div class="gsub">'+g.orders+' 单 · '+g.qty+' 颗</div></div><div class="gamt">'+money(g.amt)+'</div></div>'}).join(''))}}return h.join('')}
+function cardHTML(it){var cov=(it.photos&&it.photos.length)?it.photos[0]:null;var stc=SC[it.status]||SC['未拆封'],al=alertOf(it);return '<div class="card" data-act="item" data-id="'+it.id+'">'+(cov?'<img class="cover" src="'+cov+'">':'<div class="cover-ph">🧶</div>')+'<span class="badge" style="background:'+stc[1]+';color:'+stc[0]+'">'+it.status+'</span>'+(al&&al.level!=='ok'?'<span class="alert" style="background:'+(al.level==='over'?'#fde8e8':'#fdf3e0')+';color:'+(al.level==='over'?'#c93b3b':'#c07a12')+'">'+al.short+'</span>':'')+(it.fav?'<span class="fav">♥</span>':'')+'<div class="cinfo"><div class="cname">'+esc(it.name||'未命名')+'</div><div class="cstore">'+esc(it.store||'')+(it.qty>1?' · ×'+it.qty:'')+'</div></div></div>'}
+function orderHTML(o){var anyPre=o.items.filter(isBall).some(function(b){return b.status==='预售中'});return '<div class="order"><div class="ohead"><div class="ostore">'+esc(o.store)+'</div><div class="odate">'+cday(o.buyDate)+'</div></div><div class="ometa"><span>'+o.qty+' 颗</span><span>实付 <b>'+money(o.paid)+'</b></span><span>均价 <b>'+money(o.avg)+'</b></span></div>'+(o.hasAcc?'<div class="hint">含配件 '+o.accQty+' 件，不计颗数但计入实付</div>':'')+'<div>'+o.items.map(function(it){var stc=SC[it.status]||SC['未拆封'],cov=(it.photos&&it.photos.length)?it.photos[0]:null;return '<div class="ballrow" data-act="item" data-id="'+it.id+'"><div class="bthumb">'+(cov?'<img src="'+cov+'">':'🧶')+'</div><div class="bmain"><div class="bname">'+esc(it.name||'未命名')+'</div><div class="bsub">'+cday(it.buyDate)+' · '+money(it.unitPrice)+' × '+it.qty+'</div></div><span class="pill" style="background:'+stc[1]+';color:'+stc[0]+'">'+it.status+'</span></div>'}).join('')+'</div>'+(anyPre?'<div style="margin-top:8px"><button class="mini" data-act="batchArrive" data-oid="'+esc(o.orderId)+'">全部标为已到货</button></div>':'')+'<div style="margin-top:8px;display:flex;gap:6px"><button class="mini gray" data-act="editOrder" data-oid="'+esc(o.orderId)+'">编辑整单</button><button class="mini gray" data-act="delOrder" data-oid="'+esc(o.orderId)+'">删除整单</button></div></div>'}
+function billsHTML(){var st=stats(S.items),os=ordersOf(S.items);var byStore={};os.forEach(function(o){byStore[o.store]=(byStore[o.store]||0)+o.paid});var storeTop=Object.keys(byStore).map(function(k){return [k,byStore[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8);var byFill={};S.items.filter(isBall).forEach(function(it){var k=it.filling||'未填';byFill[k]=(byFill[k]||0)+(Number(it.qty)||0)});var fillTop=Object.keys(byFill).map(function(k){return [k,byFill[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8);var byType={};S.items.forEach(function(it){var k=it.type||'正价球';byType[k]=(byType[k]||0)+(Number(it.qty)||0)});var byTag={};S.items.forEach(function(it){(it.tags||[]).forEach(function(t){byTag[t]=(byTag[t]||0)+1})});var months=[],now=new Date();for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:(d.getMonth()+1)+'月',amt:0})}os.forEach(function(o){var k=(o.buyDate||'').slice(0,7);months.forEach(function(m){if(m.k===k)m.amt+=o.paid})});var maxM=Math.max.apply(null,months.map(function(m){return m.amt}).concat([1]));var h=[];h.push('<div class="stats"><div class="stat"><div class="k">净花费</div><div class="v">'+money(st.net)+'</div><div class="sub">累计实付 − 回血</div></div><div class="stat"><div class="k">闲置回血</div><div class="v">'+money(st.refund)+'</div><div class="sub">已卖出回收</div></div><div class="stat"><div class="k">在手颗数</div><div class="v">'+st.onHand+'</div><div class="sub">共 '+st.totalBalls+' 颗</div></div><div class="stat"><div class="k">历史均价</div><div class="v s">'+money(st.histAvg)+'</div><div class="sub">在手均价 '+money(st.onHandAvg)+'</div></div></div>');h.push('<button class="btn g" style="width:100%;margin-bottom:12px" data-act="sell">💰 闲置回血登记</button>');if(storeTop.length){var max=storeTop[0][1]||1;h.push('<div class="panel"><h4>店铺花费</h4>'+storeTop.map(function(x){return '<div class="bar"><span class="bl">'+esc(x[0])+'</span><div class="bt"><div class="bf" style="width:'+Math.round(x[1]/max*100)+'%"></div></div><span class="bv">'+money(x[1])+'</span></div>'}).join('')+'</div>')}if(fillTop.length){var m2=fillTop[0][1]||1;h.push('<div class="panel"><h4>填充物分布</h4>'+fillTop.map(function(x){return '<div class="bar"><span class="bl">'+esc(x[0])+'</span><div class="bt"><div class="bf" style="width:'+Math.round(x[1]/m2*100)+'%"></div></div><span class="bv">'+x[1]+' 颗</span></div>'}).join('')+'</div>')}if(Object.keys(byType).length){var m3=Math.max.apply(null,Object.keys(byType).map(function(k){return byType[k]}));h.push('<div class="panel"><h4>类型分布</h4>'+Object.keys(byType).sort(function(a,b){return byType[b]-byType[a]}).map(function(k){return '<div class="bar"><span class="bl">'+esc(k)+'</span><div class="bt"><div class="bf" style="width:'+Math.round(byType[k]/m3*100)+'%"></div></div><span class="bv">'+byType[k]+' 颗</span></div>'}).join('')+'</div>')}if(Object.keys(byTag).length){h.push('<div class="panel"><h4>标签</h4><div class="tags">'+Object.keys(byTag).sort(function(a,b){return byTag[b]-byTag[a]}).map(function(t){return '<span class="tag">'+esc(t)+' <b style="color:var(--pink-d)">'+byTag[t]+'</b></span>'}).join('')+'</div></div>')}h.push('<div class="panel"><h4>近半年</h4><div class="mchart">'+months.map(function(m){return '<div class="mcol"><div class="mbar" style="height:'+Math.round(m.amt/maxM*64)+'px"></div><div class="mlabel">'+m.label+'</div></div>'}).join('')+'</div></div>');return h.join('')}
+function calcHTML(){return '<div class="panel"><div class="f2"><div class="f"><label>单价（元）</label><input class="inp" id="cp" type="number" value="16.8"></div><div class="f"><label>数量（颗）</label><input class="inp" id="cq" type="number" value="2"></div></div><div class="calcbox"><div class="ctitle">A 档 · 满几颗打几折送几颗</div><div class="f3"><div class="f"><label>满</label><input class="inp" id="af" type="number" value="3"></div><div class="f"><label>折</label><input class="inp" id="ao" type="number" value="8.5" step="0.1"></div><div class="f"><label>送</label><input class="inp" id="ag" type="number" value="0"></div></div></div><div class="calcbox"><div class="ctitle">B 档 · 满几颗打几折送几颗</div><div class="f3"><div class="f"><label>满</label><input class="inp" id="bf" type="number" value="5"></div><div class="f"><label>折</label><input class="inp" id="bo" type="number" value="8" step="0.1"></div><div class="f"><label>送</label><input class="inp" id="bg" type="number" value="1"></div></div></div><button class="btn p" style="width:100%" data-act="calcGo">算一算</button><div id="cout"></div></div>'}
+function toolsHTML(){
+  var mode=S.cfg.ocrMode||'auto';
+  var modeText=mode==='local'?'本地 OCR 优先':(mode==='cloud'?'豆包视觉识别优先':'自动：本地失败再豆包');
+  return '<div class="tool"><div class="ttitle">📸 截图识别（v2.7 · 豆包正式版）</div>'+
+    '<p class="hint">可直接选截图识别店铺、球名、价格、数量、规格和总价。本地 OCR 优先时，图片不发给云端；失败后自动调用服务器上的豆包视觉模型。<br>当前：<b>'+esc(modeText)+'</b>；豆包 Key 保存在服务器，不在手机网页中。</p>'+
+    '<button class="btn p" style="width:100%;margin-bottom:8px" data-act="aiPick">📷 选截图 · 立即识别</button>'+
+    '<div class="row"><button class="btn g" data-act="settings">⚙ 识别设置</button><button class="btn g" data-act="textOcr">📋 实况文本/粘贴</button></div>'+
+    '<input type="file" id="aiFile" accept="image/*" hidden></div>'+
+    '<div class="tool"><div class="ttitle">🖼 只存图片，不识别</div><p class="hint">直接上传球图或订单截图，保存成待补记录。</p><button class="btn g" style="width:100%" data-act="imgOnlyPick">📷 仅上传图片保存</button><input type="file" id="imgOnlyFile" accept="image/*" hidden></div>'+
+    '<div class="tool"><div class="ttitle">📥 导入</div><textarea class="inp" id="paste" placeholder="粘贴表格文字（制表符 / 逗号分隔）"></textarea><div class="row" style="margin-top:10px"><button class="btn g" data-act="importPaste">粘贴导入</button><button class="btn g" data-act="importFile">选文件</button></div><input type="file" id="fileInput" accept=".csv,.txt,.json" hidden></div>'+
+    '<div class="tool"><div class="ttitle">📤 导出</div><div class="row"><button class="btn g" data-act="csv">导出 CSV</button><button class="btn g" data-act="tpl">下载模板</button></div></div>'+
+    '<div class="tool"><div class="ttitle">💾 备份 / 恢复</div><div class="row" style="margin-bottom:8px"><button class="btn g" data-act="backLight">轻量备份</button><button class="btn g" data-act="backFull">完整备份</button></div><button class="btn g" style="width:100%" data-act="restore">恢复备份</button><input type="file" id="restoreFile" accept=".json" hidden><p class="hint">ship.page 换链接前先完整备份，新链接再恢复。</p></div>'+
+    '<div class="tool"><div class="ttitle">📱 主屏幕 App</div><p class="hint">添加到主屏幕后，可像独立软件一样全屏打开，离线时也能查看已缓存页面。</p><button class="btn g" style="width:100%" data-act="installPwa">查看添加步骤</button></div>'+
+    '<div class="tool"><div class="ttitle">🧹 其他</div><button class="btn d" style="width:100%" data-act="clearAll">清空所有数据</button></div>';
+}
+function closeSheet(){S.sheet=null;S.sell=null;S.ocr=null;S.rawFix=null;S.crop=null;$('#host').innerHTML='';document.body.style.overflow='';var el=document.getElementById('ocrLoading');if(el)el.remove()}
+function showInstallHelp(){
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">添加到主屏幕</div><button class="ib" data-act="close">✕</button></div><div class="sbody">'+
+    '<div class="panel"><h4>'+(isIOS?'iPhone / iPad':'手机浏览器')+'</h4><p class="hint">'+(isIOS?'请用 Safari 打开本页面，点底部“分享”按钮，再选择“添加到主屏幕”。添加后桌面会出现“球仓库”图标，点开是独立全屏窗口。':'请用 Chrome、Edge 或系统浏览器打开，点击菜单中的“添加到主屏幕”或“安装应用”。')+'</p></div>'+
+    '<div class="panel"><h4>注意</h4><p class="hint">必须通过 HTTPS 或 localhost 打开；直接双击本地 HTML 文件时，部分手机不会允许安装。数据仍保存在当前手机浏览器中，卸载或清除网站数据会删除本地记录。</p></div>'+
+    '<button class="btn p" style="width:100%" data-act="close">知道了</button></div></div></div>';
+  $('#host').innerHTML=html;document.body.style.overflow='hidden';
+}
+function openAbout(){var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">关于</div><button class="ib" data-act="close">✕</button></div><div class="sbody"><p style="font-size:14px;line-height:1.8">一个手机上的手作球收藏本。</p><div class="panel"><h4>数据存在哪</h4><p class="hint">记录和照片存在当前设备浏览器的 IndexedDB 中，不做账号互通；不同手机、不同浏览器之间默认不共享。本地 OCR 不上传图片；豆包识别会把截图发送到你自己的服务器，再由服务器调用火山方舟。</p></div><div class="panel"><h4>版本</h4><p class="hint">v'+VER+' · 支持本地 OCR、豆包视觉识别、实况文本粘贴；识别后可逐行核对、增删订单和球图。</p></div><button class="btn g" style="width:100%;margin-bottom:8px" data-act="installPwa">添加到主屏幕</button><button class="btn p" style="width:100%" data-act="close">知道了</button></div></div></div>';$('#host').innerHTML=html;document.body.style.overflow='hidden'}
+function openSettings(){
+  var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">识图设置（豆包正式版）</div><button class="ib" data-act="close">✕</button></div><div class="sbody">'+
+    '<div class="f"><label>识别方式</label><select class="inp" id="cfgOcrMode"><option value="auto" '+(S.cfg.ocrMode!=='local'&&S.cfg.ocrMode!=='cloud'?'selected':'')+'>自动：本地 OCR 优先，失败再豆包</option><option value="local" '+(S.cfg.ocrMode==='local'?'selected':'')+'>仅本地 OCR（不上传图片）</option><option value="cloud" '+(S.cfg.ocrMode==='cloud'?'selected':'')+'>仅豆包视觉识别</option></select></div>'+
+    '<div class="panel"><h4>豆包 Key 在哪里配置</h4><p class="hint">正式版不再把 Key 写进网页。请在服务器的 <b>.env</b> 文件中填写 <b>ARK_API_KEY</b> 和 <b>ARK_MODEL</b>，然后重启服务。手机端只调用同域名下的 <b>/api/recognize</b>。</p></div>'+
+    '<div class="panel"><h4>添加到主屏幕</h4><p class="hint">iPhone 用 Safari 打开网站，点底部分享按钮，再选择“添加到主屏幕”。添加后会以独立 App 窗口启动，并可离线打开已缓存页面。</p></div>'+
+    '</div><div class="sfoot"><button class="btn p" data-act="close">知道了</button></div></div></div>';
+  $('#host').innerHTML=html;document.body.style.overflow='hidden';
+}
+function openFilter(){var tags=allTags();var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">筛选</div><button class="ib" data-act="close">✕</button></div><div class="sbody"><div class="f"><label>状态</label><div class="tags">'+[''].concat(STATUSES).map(function(s){return '<span class="tag '+(S.status===s?'on':'')+'" data-act="setStatus" data-v="'+s+'">'+(s||'全部')+'</span>'}).join('')+'</div></div><div class="f"><label>标签</label><div class="tags">'+[''].concat(tags).map(function(t){return '<span class="tag '+(S.tag===t?'on':'')+'" data-act="setTag" data-v="'+esc(t)+'">'+esc(t||'全部')+'</span>'}).join('')+'</div></div><div class="f"><label>排序</label><div class="tags">'+[['recent','最近购买'],['price','金额最高']].map(function(x){return '<span class="tag '+(S.sort===x[0]?'on':'')+'" data-act="setSort" data-v="'+x[0]+'">'+x[1]+'</span>'}).join('')+'</div></div><div class="f"><label>只看收藏</label><div class="tags"><span class="tag '+(S.favOnly?'on':'')+'" data-act="toggleFavOnly">'+(S.favOnly?'是':'否')+'</span></div></div></div><div class="sfoot"><button class="btn p" data-act="close">完成</button></div></div></div>';$('#host').innerHTML=html;document.body.style.overflow='hidden'}
+
+function newBit(){return {id:uid(),name:'',type:'正价球',unitPrice:'',qty:1,filling:'',material:'',category:'捏捏球',tags:[],strength:0,status:'预售中',note:'',photos:[],coverPhoto:0,referenceDays:'',sealedAt:'',lastPlayed:'',fav:false,sellPrice:'',sellDate:''}}
+function newDraft(){return {orderId:uid(),store:'',buyDate:today(),orderPaid:'',orderNo:'',orderSeconds:'',shipDate:'',bits:[newBit()],editing:false,oldIds:[]}}
+function openSheet(draft){S.ocr=null;S.sell=null;S.rawFix=null;S.sheet={draft:draft};renderSheet();document.body.style.overflow='hidden'}
+function renderSheet(){var s=S.sheet;if(!s)return;var d=s.draft;var shopOpts=shopsRecent().map(function(x){return '<option value="'+esc(x)+'">'}).join('');var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">'+(d.editing?'编辑整单':'记一笔')+'</div><button class="ib" data-act="close">✕</button></div><div class="sbody"><div class="f2"><div class="f"><label>店铺</label><input class="inp" data-f="store" value="'+esc(d.store)+'" list="shopList"></div><div class="f"><label>购买日期</label><input class="inp" type="date" data-f="buyDate" value="'+esc(d.buyDate)+'"></div></div><datalist id="shopList">'+shopOpts+'</datalist><div class="f2"><div class="f"><label>整单实付</label><input class="inp" type="number" data-f="orderPaid" value="'+esc(d.orderPaid)+'" placeholder="留空按标价合计"></div><div class="f"><label>订单号</label><input class="inp" data-f="orderNo" value="'+esc(d.orderNo||'')+'"></div></div><div class="sec">球（'+d.bits.length+'） <button class="mini" data-act="addBit">＋ 加一颗</button></div>'+d.bits.map(function(b,i){return bitHTML(b,i)}).join('')+'</div><div class="sfoot"><button class="btn g" data-act="close">取消</button><button class="btn p" data-act="saveDraft">'+(d.editing?'保存修改':'入库')+'</button></div></div></div>';$('#host').innerHTML=html}
+function bitHTML(b,i){var tags=BASE_TAGS.slice();(b.tags||[]).forEach(function(t){if(tags.indexOf(t)<0)tags.push(t)});return '<div class="bit" data-bit="'+i+'"><div class="bhead"><span class="bidx">'+(i+1)+'</span><input class="inp" data-bf="name" placeholder="球名" value="'+esc(b.name)+'"><button class="ib" data-act="delBit" data-i="'+i+'">🗑</button></div><div class="f3"><div class="f"><label>标价</label><input class="inp" type="number" data-bf="unitPrice" value="'+esc(b.unitPrice)+'"></div><div class="f"><label>数量</label><input class="inp" type="number" data-bf="qty" value="'+esc(b.qty)+'"></div><div class="f"><label>类型</label><select class="inp" data-bf="type">'+TYPES.map(function(t){return '<option '+(b.type===t?'selected':'')+'>'+t+'</option>'}).join('')+'</select></div></div><div class="f3"><div class="f"><label>状态</label><select class="inp" data-bf="status">'+STATUSES.map(function(t){return '<option '+(b.status===t?'selected':'')+'>'+t+'</option>'}).join('')+'</select></div><div class="f"><label>肌力</label><select class="inp" data-bf="strength">'+[0,1,2,3,4,5,6,7].map(function(n){return '<option value="'+n+'" '+(Number(b.strength)===n?'selected':'')+'>'+(n===0?'未设置':n+' 级')+'</option>'}).join('')+'</select></div><div class="f"><label>材质</label><select class="inp" data-bf="material">'+[''].concat(MATERIALS).map(function(t){return '<option '+(b.material===t?'selected':'')+'>'+(t||'未选')+'</option>'}).join('')+'</select></div></div><div class="f2"><div class="f"><label>填充物</label><input class="inp" data-bf="filling" value="'+esc(b.filling||'')+'" list="fillList"></div><div class="f"><label>品类</label><input class="inp" data-bf="category" value="'+esc(b.category||'')+'"></div></div><datalist id="fillList">'+FILL_WORDS.map(function(x){return '<option value="'+x+'">'}).join('')+'</datalist><div class="f"><label>标签</label><div class="tags">'+tags.map(function(t){return '<span class="tag '+((b.tags||[]).indexOf(t)>=0?'on':'')+'" data-act="toggleTag" data-i="'+i+'" data-t="'+esc(t)+'">'+esc(t)+'</span>'}).join('')+'</div></div><div class="f"><label>照片（最多 3 张）</label><div class="photos">'+(b.photos||[]).map(function(p,pi){return '<div class="pthumb" style="background-image:url('+p+')"><button data-act="delPhoto" data-i="'+i+'" data-pi="'+pi+'">×</button></div>'}).join('')+((b.photos||[]).length<3?'<button class="padd" data-act="addPhoto" data-i="'+i+'" data-mode="cam">📷</button><button class="padd" data-act="addPhoto" data-i="'+i+'" data-mode="lib">🖼</button>':'')+'</div></div><div class="f"><label>备注</label><input class="inp" data-bf="note" value="'+esc(b.note||'')+'"></div><div class="f2"><div class="f"><label>参考把玩天数</label><input class="inp" type="number" data-bf="referenceDays" value="'+esc(b.referenceDays||'')+'" placeholder="'+(REF[b.material]||90)+'"></div><div class="f"><label>拆封日期</label><input class="inp" type="date" data-bf="sealedAt" value="'+esc(b.sealedAt||'')+'"></div></div></div>'}
+function readSheetInputs(){var s=S.sheet;if(!s)return;var d=s.draft;$$('#host [data-f]').forEach(function(el){d[el.dataset.f]=el.value});$$('#host .bit').forEach(function(el){var i=Number(el.dataset.bit),b=d.bits[i];if(!b)return;$$('[data-bf]',el).forEach(function(inp){b[inp.dataset.bf]=inp.value})})}
+function saveDraft(){readSheetInputs();var d=S.sheet.draft;var bits=d.bits.filter(function(b){return (b.name||'').trim()});if(!bits.length){toast('至少填一颗球的名称');return}var now=Date.now();var items=bits.map(function(b){return {id:b.id||uid(),orderId:d.orderId,store:(d.store||'').trim(),buyDate:d.buyDate||today(),orderPaid:(d.orderPaid===''||d.orderPaid==null)?null:Math.max(0,num(d.orderPaid)),orderNo:d.orderNo||'',orderSeconds:d.orderSeconds||'',shipDate:d.shipDate||'',name:(b.name||'').trim(),type:b.type||'正价球',unitPrice:Math.max(0,num(b.unitPrice)),qty:Math.max(1,Math.floor(num(b.qty,1))),filling:b.filling||'',material:b.material||'',category:b.category||'',tags:Array.isArray(b.tags)?b.tags:[],strength:num(b.strength),status:b.status||'预售中',note:b.note||'',photos:Array.isArray(b.photos)?b.photos:[],coverPhoto:0,referenceDays:(b.referenceDays===''||b.referenceDays==null)?null:num(b.referenceDays),sealedAt:b.sealedAt||'',lastPlayed:b.lastPlayed||'',fav:!!b.fav,sellPrice:null,sellDate:'',createdAt:b.createdAt||now,updatedAt:now}});var oldIds=d.oldIds||[],newIds=items.map(function(x){return x.id}),toDel=oldIds.filter(function(id){return newIds.indexOf(id)<0});(toDel.length?delItems(toDel):Promise.resolve()).then(function(){return putMany(items)}).then(reload).then(function(){closeSheet();toast('已入库 '+items.length+' 条')})}
+function pickPhoto(i,mode){readSheetInputs();var inp=document.createElement('input');inp.type='file';inp.accept='image/*';if(mode==='cam')inp.setAttribute('capture','environment');inp.onchange=function(){var f=inp.files[0];if(!f)return;compress(f,1200,0.75).then(function(url){var b=S.sheet&&S.sheet.draft.bits[i];if(!b)return;b.photos=b.photos||[];b.photos.push(url);renderSheet()}).catch(function(){toast('照片处理失败')})};inp.click()}
+function compress(file,max,quality){max=max||1200;quality=quality||0.75;return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){var img=new Image();img.onload=function(){var w=img.width,h=img.height;if(Math.max(w,h)>max){var r=max/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r)}var cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);res(cv.toDataURL('image/jpeg',quality))};img.onerror=function(){rej(new Error('img'))};img.src=fr.result};fr.onerror=function(){rej(new Error('file'))};fr.readAsDataURL(file)})}
+
+function openItem(id){var it=S.items.filter(function(x){return x.id===id})[0];if(!it)return;var al=alertOf(it),stc=SC[it.status]||SC['未拆封'],ph=it.photos||[];var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">'+esc(it.name||'未命名')+'</div><button class="ib" data-act="close">✕</button></div><div class="sbody">'+(ph.length?'<div class="pnav">'+ph.map(function(p,pi){return '<img src="'+p+'" class="'+(pi===0?'on':'')+'" data-act="photo" data-src="'+p+'">'}).join('')+'</div>':'')+'<div class="kv"><span>店铺</span><b>'+esc(it.store||'—')+'</b></div><div class="kv"><span>状态</span><b style="color:'+stc[0]+'">'+it.status+'</b></div><div class="kv"><span>标价</span><b>'+money(it.unitPrice)+' × '+it.qty+'</b></div><div class="kv"><span>日期</span><b>'+esc(it.buyDate||'—')+'</b></div><div class="kv"><span>填充物</span><b>'+esc(it.filling||'—')+'</b></div><div class="kv"><span>材质</span><b>'+esc(it.material||'—')+'</b></div><div class="kv"><span>肌力</span><b>'+(it.strength?it.strength+' 级':'未设置')+'</b></div><div class="kv"><span>标签</span><b>'+((it.tags||[]).join('、')||'—')+'</b></div><div class="kv"><span>备注</span><b>'+esc(it.note||'—')+'</b></div>'+(al?'<div class="kv"><span>存放</span><b>'+(al.level==='over'?'超期 '+(-al.left)+' 天':al.level==='soon'?'还有 '+al.left+' 天':'已存 '+ageDays(it)+' 天')+'</b></div>':'')+(it.sellPrice!=null?'<div class="kv"><span>回血</span><b>'+money(it.sellPrice)+'</b></div>':'')+'<div class="row" style="margin-top:14px"><button class="btn g" data-act="playItem" data-id="'+it.id+'">标记已把玩</button><button class="btn g" data-act="favItem" data-id="'+it.id+'">'+(it.fav?'取消收藏':'收藏')+'</button></div><div class="row" style="margin-top:8px"><button class="btn g" data-act="editOrder" data-oid="'+esc(it.orderId)+'">编辑整单</button><button class="btn d" data-act="delItem" data-id="'+it.id+'">删除</button></div></div></div></div>';$('#host').innerHTML=html;document.body.style.overflow='hidden'}
+function openSell(){S.sell={ids:[],amount:'',date:today()};renderSell();document.body.style.overflow='hidden'}
+function renderSell(){var s=S.sell,balls=S.items.filter(function(it){return isBall(it)&&it.status!=='已出'});var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">闲置回血</div><button class="ib" data-act="close">✕</button></div><div class="sbody"><div class="f"><label>选要卖出的球</label><div class="selllist">'+(balls.length?balls.map(function(it){return '<label class="sellrow"><input type="checkbox" data-act="sellCheck" data-id="'+it.id+'" '+(s.ids.indexOf(it.id)>=0?'checked':'')+'><span>'+esc(it.name)+'</span><small>'+esc(it.store)+' · '+money(it.unitPrice)+'</small></label>'}).join(''):'<div class="hint" style="text-align:center;padding:14px">没有在手的球</div>')+'</div></div><div class="f2"><div class="f"><label>到手金额</label><input class="inp" id="samt" type="number" value="'+esc(s.amount)+'"></div><div class="f"><label>到账日期</label><input class="inp" id="sdate" type="date" value="'+esc(s.date)+'"></div></div></div><div class="sfoot"><button class="btn g" data-act="close">取消</button><button class="btn p" data-act="saveSell">确认卖出</button></div></div></div>';$('#host').innerHTML=html}
+function saveSell(){var s=S.sell;s.amount=$('#samt').value;s.date=$('#sdate').value;if(!s.ids.length){toast('先选要卖的球');return}var amt=Math.max(0,num(s.amount)),date=s.date||today(),items=S.items.filter(function(it){return s.ids.indexOf(it.id)>=0}),totalQty=items.reduce(function(a,x){return a+(Number(x.qty)||1)},0);if(totalQty<=0)return;var each=amt/totalQty,acc=0;items.forEach(function(it,idx){var q=Number(it.qty)||1,sp=idx===items.length-1?r2(amt-acc):r2(each*q);if(idx!==items.length-1)acc=r2(acc+sp);it.sellPrice=sp;it.sellDate=date;it.status='已出';it.updatedAt=Date.now()});putMany(items).then(reload).then(function(){closeSheet();toast('已登记回血')})}
+
+/* ===== v2.4 自动裁球图 + 分段识别 ===== */
+var AI_PROMPT='你是手作球订单截图识别助手。请仔细阅读这张手机订单截图（微店订单列表或详情页），准确提取所有店铺订单和球的信息。\n严格要求：\n1. 只输出严格合法 JSON，不要 markdown 代码块，不要解释：\n{"orders":[{"store":"店铺名","date":"YYYY-MM-DD或null","paid":40.4,"items":[{"name":"球名/款式名","unitPrice":16.8,"qty":1,"type":"正价球","status":"预售中","filling":"","material":"","strength":0,"note":"","bbox":[x0,y0,x1,y1]}]}]}\n2. 绝对禁止把商品缩略图照片上的装饰文字、英文缩写、水印当成球名！缩略图一律忽略其文字，但要用 bbox 框出它。\n3. 微店列表页：白色卡片顶部左边是店铺名（如“捏一把星球 >”），右边“已发货/待发货”是状态不是球名。\n4. 商品行中间上行主标题、下行灰色款式。若主标题是通用词（正价球球/正价球/福利球/合集/2026.12.30合集），球名取下面灰色款式（如“红苹果”“草莓塔”“春日蝶语（年糕底）”“纽扣豹纹（软乳酪）”）；若主标题本身是具体名字（如“蓝色花瓣”），球名就是“蓝色花瓣”，下面“肌中力”放 note 并映射 strength（肌无力=1，肌中力=4，肌大力=6，巨力=7）。\n5. 价格取右侧 ¥16.8，数量取 ×1/x1。\n6. 卡片底部“总价 ¥40.4”作为 paid。\n7. 括号里的（年糕底）（软乳酪）（半胶）保留在完整球名。\n8. 图中出现几个店铺、几颗球必须全部输出，逐行扫描，绝不能只返回第一颗。\n9. bbox 为该球商品缩略图在当前图片中的归一化坐标 [x0,y0,x1,y1]，范围 0-1000，x0,y0 是左上角，x1,y1 是右下角；优先框住左侧球图缩略图，框整行也可以接受。务必尽量准确。\n10. 没有识别到的字段用空字符串或 0，不要乱编。';
+function showOcrLoading(msg,sub){hideOcrLoading();var el=document.createElement('div');el.id='ocrLoading';el.innerHTML='<div class="card"><div class="spin"></div><div class="msg" id="ocrMsg">'+esc(msg||'处理中…')+'</div><div class="sub" id="ocrSub">'+esc(sub||'长图会自动分段识别，请保持网络畅通')+'</div><button class="btn g" style="width:auto;padding:0 22px;margin:0 auto;display:inline-flex" onclick="hideOcrLoading()">取消</button></div>';document.body.appendChild(el)}
+function updateOcrLoading(msg,sub){var el=document.getElementById('ocrMsg');if(el)el.textContent=msg;if(sub){var s=document.getElementById('ocrSub');if(s)s.textContent=sub}}
+function hideOcrLoading(){var el=document.getElementById('ocrLoading');if(el)el.remove()}
+function sliceForAI(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        window._ocrImg=img;
+        var W=img.width,H=img.height,slices=[];
+        if(H/W<=1.9){
+          var max=1600,w=W,h=H;
+          if(Math.max(w,h)>max){var r=max/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r)}
+          var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+          cv.getContext('2d').drawImage(img,0,0,w,h);
+          slices.push({dataUrl:cv.toDataURL('image/jpeg',0.88),y0:0,h:H,W:W,H:H});
+        }else{
+          var sliceH=Math.round(W*1.45);
+          sliceH=Math.max(900,Math.min(1700,sliceH));
+          var overlap=Math.round(sliceH*0.18),step=sliceH-overlap,y=0;
+          while(y<H){
+            var sh=Math.min(sliceH,H-y);
+            if(sh<140&&slices.length)break;
+            var sc=Math.min(1,1600/Math.max(W,sh));
+            var cw=Math.max(1,Math.round(W*sc)),ch=Math.max(1,Math.round(sh*sc));
+            var c=document.createElement('canvas');c.width=cw;c.height=ch;
+            c.getContext('2d').drawImage(img,0,y,W,sh,0,0,cw,ch);
+            slices.push({dataUrl:c.toDataURL('image/jpeg',0.88),y0:y,h:sh,W:W,H:H});
+            if(y+sh>=H)break;
+            y+=step;
+          }
+        }
+        res({slices:slices,W:W,H:H});
+      };
+      img.onerror=function(){rej(new Error('图片读取失败'))};
+      img.src=fr.result;
+    };
+    fr.onerror=function(){rej(new Error('文件读取失败'))};
+    fr.readAsDataURL(file);
+  });
+}
+function callSiliconFlowModel(model,dataUrl,idx,total){
+  var key=(S.cfg.key||'').trim();
+  if(!key)return Promise.reject(new Error('NO_KEY'));
+  var extra=(total>1?'\n\n这是长截图第 '+idx+'/'+total+' 段（相邻段有重叠）。请把本段中所有店铺、所有球全部提取，绝不只返回第一个球，并给每个球返回准确 bbox。':'\n\n请逐行扫描整张图，有几个店铺、几颗球全部输出，绝不能只输出第一个球，并给每个球返回准确 bbox。');
+  var body={model:model,messages:[{role:'user',content:[{type:'image_url',image_url:{url:dataUrl}},{type:'text',text:AI_PROMPT+extra}]}],temperature:0.01,max_tokens:4096};
+  return fetch('https://api.siliconflow.cn/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(body)}).then(function(res){
+    return res.text().then(function(txt){
+      if(!res.ok){
+        var msg=txt;
+        try{var j=JSON.parse(txt);msg=(j.error&&(j.error.message||j.error.code))||j.message||txt}catch(e){}
+        var err=new Error('接口 '+res.status+'：'+String(msg).slice(0,220));
+        err.status=res.status;err.raw=txt;throw err;
+      }
+      var data=JSON.parse(txt),content='';
+      if(data&&data.choices&&data.choices[0]&&data.choices[0].message){content=data.choices[0].message.content;if(Array.isArray(content))content=content.map(function(x){return x.text||x.content||''}).join('')}
+      if(!content)throw new Error('模型没返回内容');
+      return content;
+    });
+  }).catch(function(err){
+    var m=String(err&&err.message||err);
+    if(m.indexOf('Failed to fetch')>=0||m.indexOf('Load failed')>=0){var e2=new Error('网络请求失败：请确认手机网络可用、Key 填写正确');e2.net=true;throw e2}
+    throw err;
+  });
+}
+function isModelMissing(err){var s=String((err&&err.message)||'')+' '+String((err&&err.raw)||'');return err&&err.status===400&&(/model|模型|not exist|不存在|invalid model|no such/i.test(s));}
+function callWithFallback(dataUrl,idx,total){
+  var queue=[],cfgModel=(S.cfg.model||'').trim();
+  if(cfgModel&&cfgModel.toLowerCase()!=='auto')queue.push(cfgModel);
+  MODEL_LIST.forEach(function(m){if(queue.indexOf(m)<0)queue.push(m)});
+  var i=0,lastErr=null,missing=[];
+  function next(){
+    if(i>=queue.length){
+      var e=new Error('所有候选模型均失败：'+(lastErr&&lastErr.message||'未知错误'));e.allFail=true;return Promise.reject(e);
+    }
+    var model=queue[i++];
+    return callSiliconFlowModel(model,dataUrl,idx,total).then(function(content){
+      if(S.cfg.model!==model){S.cfg.model=model;saveCfg()}
+      return {content:content,model:model};
+    }).catch(function(err){
+      lastErr=err;
+      if(err&&(err.status===402||err.status===401))throw err;
+      if(err&&(isModelMissing(err)||err.status===429||err.status>=500)){return next()}
+      if(err&&err.net)throw err;
+      return next();
+    });
+  }
+  return next();
+}
+function extractJson(text){var s=String(text||'').trim();s=s.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();try{return JSON.parse(s)}catch(e){}var a=s.indexOf('{'),b=s.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(s.slice(a,b+1))}catch(e){}}var c=s.indexOf('['),d=s.lastIndexOf(']');if(c>=0&&d>c){try{return JSON.parse(s.slice(c,d+1))}catch(e){}}throw new Error('模型返回不是合法 JSON')}
+function cleanAiName(s){var t=String(s||'').replace(/\u3000/g,' ').replace(/[\u200b-\u200d\ufeff]/g,'').trim();t=t.replace(/^(?:TI\s*NS|TINS|T1NS|TI|AN|EN|Ne|到\s*Ne)\s*/i,'');t=t.replace(/^4\s*人有和["”]?\s*/,'');t=t.replace(/^(正价球球|正价球|福利球|回购礼|满赠球)\s*/,'').trim();if(/^(?:正价球球|正价球|福利球|回购礼|满赠球|合集)$/.test(t))return '';t=t.replace(/[¥￥Y]\s*\d+(?:\.\d+)?/g,'').replace(/[x×*]\s*\d+/g,'').trim();return t}
+function mapStrength(v,extra){if(typeof v==='number'&&isFinite(v))return Math.max(0,Math.min(7,Math.round(v)));var s=String(v||'')+' '+String(extra||'');if(/肌无力/.test(s))return 1;if(/肌中力|中力/.test(s))return 4;if(/肌大力|大力/.test(s))return 6;if(/巨力/.test(s))return 7;var m=s.match(/([1-7])\s*级/);return m?Number(m[1]):0}
+function guessFill(t){var words=['PP棉','PP 棉','棉花','雪豆','泡沫粒','麦芽糖','流沙','亮片','米粒','彩豆','豆豆','凝胶','闪粉','砂糖','年糕底','软乳酪'];for(var i=0;i<words.length;i++){if(String(t||'').indexOf(words[i])>=0)return words[i].replace(/\s/g,'')}return ''}
+function makeThumb(bbox,sl){
+  var img=window._ocrImg;if(!img||!sl)return '';
+  var nums=null;
+  if(Array.isArray(bbox)&&bbox.length>=4)nums=bbox.slice(0,4).map(Number);
+  else if(typeof bbox==='string'){try{var p=JSON.parse(bbox);if(Array.isArray(p))nums=p.slice(0,4).map(Number)}catch(e){nums=bbox.split(/[,\s]+/).map(Number)}}
+  if(!nums||nums.length<4||nums.some(isNaN))return '';
+  var mx=Math.max.apply(null,nums);
+  if(mx<=1.01&&mx>0)nums=nums.map(function(x){return x*1000});
+  else if(mx<=100&&mx>1)nums=nums.map(function(x){return x*10});
+  var x0=nums[0],y0=nums[1],x1=nums[2],y1=nums[3];
+  if(x1<x0){var t=x0;x0=x1;x1=t}
+  if(y1<y0){var t2=y0;y0=y1;y1=t2}
+  x0=Math.max(0,Math.min(1000,x0));x1=Math.max(0,Math.min(1000,x1));
+  y0=Math.max(0,Math.min(1000,y0));y1=Math.max(0,Math.min(1000,y1));
+  var W=sl.W,H=sl.H;
+  var ox0=x0/1000*W,ox1=x1/1000*W;
+  var oy0=sl.y0+y0/1000*sl.h,oy1=sl.y0+y1/1000*sl.h;
+  if(ox1-ox0<8||oy1-oy0<8)return '';
+  var bw=ox1-ox0,bh=oy1-oy0,tx=ox0,ty=oy0,tw=bw,th=bh;
+  if(bw>bh*1.9){
+    tw=Math.min(W*0.30,Math.max(60,bh*1.0));
+    tx=W*0.02;ty=oy0;th=bh;
+    if(th>tw*1.35){th=tw;ty=oy0+(bh-th)/2}
+  }else if(bh>bw*1.9){
+    tw=Math.min(W*0.30,Math.max(60,bh*0.85));
+    tx=W*0.02;ty=oy0;th=Math.min(bh,tw*1.15);
+  }else{
+    var side=Math.min(bw,bh);
+    tx=ox0+(bw-side)/2;ty=oy0+(bh-side)/2;tw=side;th=side;
+  }
+  tx=Math.max(0,Math.min(W-10,tx));
+  ty=Math.max(0,Math.min(H-10,ty));
+  tw=Math.max(20,Math.min(W-tx,tw));
+  th=Math.max(20,Math.min(H-ty,th));
+  var cv=document.createElement('canvas');
+  var scale=Math.min(1,320/Math.max(tw,th));
+  cv.width=Math.max(1,Math.round(tw*scale));
+  cv.height=Math.max(1,Math.round(th*scale));
+  cv.getContext('2d').drawImage(img,tx,ty,tw,th,0,0,cv.width,cv.height);
+  return cv.toDataURL('image/jpeg',0.82);
+}
+function mapAiOrders(parsed,sl){
+  var arr=[];if(Array.isArray(parsed))arr=parsed;else if(parsed&&Array.isArray(parsed.orders))arr=parsed.orders;else if(parsed&&parsed.items)arr=[parsed];
+  var blocks=[];
+  arr.forEach(function(o){
+    if(!o)return;
+    var store=String(o.store||o.shop||'').replace(/[>＞›»]+$/,'').replace(/(已发货|待发货|待收货|已签收|已完成|交易成功|待付款|交易关闭)$/,'').trim()||'未识别店铺';
+    var date=o.date&&/^\d{4}-\d{2}-\d{2}$/.test(o.date)?o.date:today();
+    var paid=(o.paid!=null&&o.paid!==''&&isFinite(Number(o.paid)))?Math.max(0,Number(o.paid)):null;
+    var items=[];
+    (o.items||[]).forEach(function(it){
+      if(!it)return;
+      var name=cleanAiName(it.name||it.title||'');
+      var note=String(it.note||it.spec||it.subtitle||'').trim();
+      var sub=String(it.subtitle||it.sub||it.style||'').trim();
+      if((!name||/^(正价球球|正价球|合集)$/.test(name))&&sub&&!/^(正价球球|正价球|合集)$/.test(sub))name=cleanAiName(sub);
+      if(!name)name='待填写球名';
+      var price=Math.max(0,num(it.unitPrice!=null?it.unitPrice:it.price));
+      var qty=Math.max(1,Math.floor(num(it.qty!=null?it.qty:it.quantity,1)));
+      var strength=mapStrength(it.strength,note+' '+name+' '+(it.spec||''));
+      var filling=String(it.filling||'').trim()||guessFill(name+' '+note+' '+(it.spec||''));
+      var material=MATERIALS.indexOf(String(it.material||'').trim())>=0?String(it.material).trim():'';
+      var type=TYPES.indexOf(String(it.type||'').trim())>=0?String(it.type).trim():(/配件|甘油|补充装|护理|工具/.test(name+' '+note)?'配件':'正价球');
+      var status=STATUSES.indexOf(String(it.status||'').trim())>=0?String(it.status).trim():'预售中';
+      var notes=[];if(note)notes.push(note);if(sub&&sub!==name&&notes.indexOf(sub)<0)notes.push(sub);
+      var thumb=makeThumb(it.bbox||it.box||it.rect,sl);
+      items.push({name:name,unitPrice:price,qty:qty,type:type,status:status,filling:filling,material:material,strength:strength,tags:[],note:notes.join(' · '),thumb:thumb});
+    });
+    if(items.length)blocks.push({store:store,paid:paid,date:date,items:items});
+  });
+  return blocks;
+}
+function mergeBlocks(a,b){
+  var out=a.slice();
+  b.forEach(function(o){
+    var exist=null;
+    for(var i=0;i<out.length;i++){if(out[i].store===o.store&&(out[i].date||'')===(o.date||'')){exist=out[i];break}}
+    if(!exist){out.push(o);return}
+    if(o.paid!=null&&exist.paid==null)exist.paid=o.paid;
+    if(o.date&&!exist.date)exist.date=o.date;
+    (o.items||[]).forEach(function(it){
+      var dup=exist.items.some(function(x){return x.name===it.name&&Number(x.unitPrice)===Number(it.unitPrice)&&Number(x.qty)===Number(it.qty)});
+      if(!dup)exist.items.push(it);
+      else{
+        var old=exist.items.filter(function(x){return x.name===it.name&&Number(x.unitPrice)===Number(it.unitPrice)&&Number(x.qty)===Number(it.qty)})[0];
+        if(old&&!old.thumb&&it.thumb)old.thumb=it.thumb;
+      }
+    });
+  });
+  return out;
+}
+function cleanOcrText(s){return String(s||'').replace(/```(?:json)?/gi,'').replace(/<[^>]+>/g,'').replace(/\|/g,' ').replace(/\u00a0/g,' ')}
+function parseAnyContent(content,sl){
+  var blocks=[];
+  var rawText=cleanOcrText(content);
+  try{var parsed=extractJson(content);blocks=mapAiOrders(parsed,sl)}catch(e){}
+  if(!blocks.length){
+    var fallback=parseOrderTextSmart(rawText);
+    if(fallback&&fallback.length)blocks=fallback;
+  }
+  return {blocks:blocks,raw:rawText};
+}
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  var urls=[
+    'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+    'https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js'
+  ];
+  function tryLoad(i){
+    if(i>=urls.length)return Promise.reject(new Error('本地 OCR 引擎加载失败，请检查网络'));
+    return new Promise(function(res,rej){
+      var s=document.createElement('script');
+      s.src=urls[i];
+      s.onload=function(){res(window.Tesseract)};
+      s.onerror=function(){tryLoad(i+1).then(res,rej)};
+      document.head.appendChild(s);
+    });
+  }
+  return tryLoad(0);
+}
+function preprocessOcrImage(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var scale=Math.min(3,Math.max(1.6,1800/Math.max(img.width,img.height)));
+        var w=Math.round(img.width*scale),h=Math.round(img.height*scale);
+        var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        var ctx=cv.getContext('2d',{willReadFrequently:true});
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+        try{
+          var data=ctx.getImageData(0,0,w,h),d=data.data;
+          for(var i=0;i<d.length;i+=4){
+            var g=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+            g=(g-128)*1.35+128;
+            g=g<0?0:(g>255?255:g);
+            d[i]=d[i+1]=d[i+2]=g;
+          }
+          ctx.putImageData(data,0,0);
+        }catch(e){}
+        cv.toBlob(function(blob){res(blob||cv)},'image/png');
+      };
+      img.onerror=function(){rej(new Error('图片读取失败'))};
+      img.src=fr.result;
+    };
+    fr.onerror=function(){rej(new Error('图片读取失败'))};
+    fr.readAsDataURL(file);
+  });
+}
+function ocrRecognizeWithTesseract(Tesseract,processed){
+  // 兼容 Tesseract.js 5：createWorker(langs, oem, options)。
+  // 某些手机浏览器在中文语言包初始化阶段会失败，因此失败后回退到英文+数字模式，
+  // 再用订单解析器把价格、数量和英文/数字结构提取出来。
+  var attempts=[
+    {langs:['chi_sim','eng'],oem:1,label:'中文+英文'},
+    {langs:['chi_sim'],oem:1,label:'仅中文'},
+    {langs:['eng'],oem:1,label:'英文数字兜底'}
+  ];
+  var lastErr=null;
+  function attempt(i){
+    if(i>=attempts.length)return Promise.reject(lastErr||new Error('OCR 初始化失败'));
+    var cfg=attempts[i],worker=null;
+    return Tesseract.createWorker(cfg.langs,cfg.oem,{
+      logger:function(m){
+        if(m.status==='recognizing text')updateOcrLoading('本地识别中…',''+cfg.label+'，进度 '+Math.round((m.progress||0)*100)+'%');
+        else if(m.status)updateOcrLoading('本地识别中…',cfg.label+'：'+m.status);
+      }
+    }).then(function(w){
+      worker=w;
+      if(w.setParameters){
+        return w.setParameters({
+          preserve_interword_spaces:'1',
+          tessedit_char_whitelist:'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz¥￥.,xX×()（）-—·:：/\\'
+        }).catch(function(){return w});
+      }
+      return w;
+    }).then(function(w){return w.recognize(processed)})
+      .then(function(r){return {result:r,label:cfg.label}})
+      .catch(function(err){
+        lastErr=err;
+        if(worker&&worker.terminate)worker.terminate().catch(function(){});
+        return attempt(i+1);
+      });
+  }
+  return attempt(0);
+}
+function localOcrImage(file){
+  var rawText='';
+  return loadTesseract().then(function(Tesseract){
+    showOcrLoading('本地识别中…','首次会下载中文语言包，之后会更快');
+    return preprocessOcrImage(file).then(function(processed){
+      return ocrRecognizeWithTesseract(Tesseract,processed);
+    });
+  }).then(function(pack){
+    rawText=(pack&&pack.result&&pack.result.data&&pack.result.data.text)||'';
+    var blocks=parseOrderTextSmart(rawText);
+    if(!blocks.length){
+      var e=new Error('本地 OCR 已完成（'+(pack&&pack.label||'')+'），但没有解析出价格/商品行');
+      e.raw=rawText;e.localDone=true;throw e;
+    }
+    return {blocks:blocks,raw:rawText};
+  });
+}
+function callDoubaoBackend(file){
+  var form=new FormData();
+  form.append('image',file,file.name||'order.jpg');
+  return fetch('/api/recognize',{method:'POST',body:form}).then(function(res){
+    return res.json().catch(function(){return {}}).then(function(j){
+      if(!res.ok||!j.ok){
+        var err=new Error((j&&j.message)||('豆包识别接口失败 HTTP '+res.status));
+        err.status=res.status;err.raw=JSON.stringify(j);err.code=j&&j.code;
+        throw err;
+      }
+      return j;
+    });
+  });
+}
+function runCloudOcr(file){
+  showOcrLoading('豆包视觉识别中…','正在上传订单截图并提取商品、价格和数量');
+  return callDoubaoBackend(file).then(function(resp){
+    var data=resp.data||{};
+    var rawText=resp.rawText||JSON.stringify(data,null,2);
+    var blocks=mapAiOrders(data,{W:0,H:0,y0:0,h:0});
+    if(!blocks.length){
+      var fallback=parseOrderTextSmart(rawText);
+      if(fallback.length)blocks=fallback;
+    }
+    return {blocks:blocks,raw:rawText,model:resp.model||''};
+  });
+}
+function runAiOcr(file){
+  var mode=S.cfg.ocrMode||'auto';
+  showOcrLoading('准备识别…','正在读取截图');
+  var p;
+  if(mode==='cloud')p=runCloudOcr(file);
+  else if(mode==='local')p=localOcrImage(file);
+  else p=localOcrImage(file).catch(function(localErr){
+    var localRaw=localErr&&localErr.raw?String(localErr.raw):'';
+    if(mode==='local'){
+      var le=new Error((localErr&&localErr.message)||'本地识别失败');
+      le.raw=localRaw;le.localErr=localErr;throw le;
+    }
+    updateOcrLoading('本地未解析成功','自动切换豆包视觉识别；若仍失败会保留原文');
+    return runCloudOcr(file).catch(function(cloudErr){
+      var e=new Error('本地 OCR：'+(localErr&&localErr.message||'失败')+'；云端：'+(cloudErr&&cloudErr.message||'失败'));
+      e.raw=localRaw||(cloudErr&&cloudErr.raw)||'';
+      e.localErr=localErr;e.cloudErr=cloudErr;throw e;
+    });
+  });
+  p.then(function(result){
+    hideOcrLoading();
+    var blocks=result.blocks||[];
+    var raw=result.raw||'';
+    if(!blocks.length){
+      var fallbackBlocks=parseOrderTextSmart(raw);
+      if(fallbackBlocks.length){openOcrPreview(fallbackBlocks,raw);return}
+      openRawFix(raw,null,raw.trim()?'文字已经提取出来，但没有匹配到完整订单结构。下面是识别原文，可直接修改后重新解析。':'本次没有提取到可编辑文字，可能是截图模糊、文字过小或 OCR 语言包加载失败。');
+      return;
+    }
+    openOcrPreview(blocks,raw);
+  }).catch(function(err){
+    hideOcrLoading();
+    if(err&&(err.message==='NO_KEY'||err.noKey)){
+      var noKeyMsg='本地 OCR 没有成功，且当前未配置云端 Key。\n\n请先点“设置”填入视觉模型 Key；如果暂时不配置，可直接用 iPhone 实况文本复制订单文字，或点“手动记一笔”。';
+      openRawFix(err.raw||'',null,noKeyMsg);
+      toast('需要配置云端 Key，或改用文字粘贴');
+      return;
+    }
+    var msg=(err&&err.message)||'识别失败';
+    var raw=err&&err.raw?String(err.raw):'';
+    var fallbackBlocks=parseOrderTextSmart(raw);
+    if(fallbackBlocks.length){openOcrPreview(fallbackBlocks,raw);return}
+    var hint=raw.trim()?'\n\n已保留识别原文，可修改后重新解析。':'\n\n没有提取到文字。请检查网络、图片清晰度，或重新上传更大的截图。';
+    if(/语言包|worker|createWorker|加载|network|fetch/i.test(msg))hint+='\n\n如果是首次使用，可能是中文语言包或 OCR 脚本被网络拦截；可切换云端模型，或先粘贴实况文本。';
+    openRawFix(raw,null,msg+hint);
+    toast('识别失败：'+msg.slice(0,80));
+  });
+}
+
+/* ===== 手动框选/上传球图 ===== */
+function openCropper(ii){
+  readOcrInputs();
+  var o=S.ocr;if(!o)return;
+  var bi=o.cur,it=o.blocks[bi].items[ii];
+  if(!it)return;
+  var img=window._ocrImg;
+  if(!img){
+    pickOcrThumbUpload(bi,ii);return;
+  }
+  S.crop={bi:bi,ii:ii,box:null};
+  var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">截取球图（'+esc(it.name||'第'+(ii+1)+'颗')+'）</div><button class="ib" data-act="closeCrop">✕</button></div>'+
+    '<div class="sbody">'+
+    '<p class="hint">在下面这张订单截图上，用手指拖动框住这颗球的图片（左侧缩略图区域），然后点“截取框选区域”。也可以直接上传/拍一张球图。</p>'+
+    '<div style="text-align:center"><div class="cropwrap" id="cropWrap"><img id="cropImg" src="'+img.src+'"><div class="cropbox" id="cropBox"></div></div></div>'+
+    '<div class="row" style="margin-top:10px">'+
+      (it.thumb?'<div style="width:64px;height:64px;border-radius:12px;overflow:hidden;flex:none"><img src="'+it.thumb+'" style="width:100%;height:100%;object-fit:cover"></div>':'')+
+      '<button class="btn g" data-act="cropUpload">📷 上传/拍球图</button>'+
+    '</div>'+
+    '<input type="file" id="cropFile" accept="image/*" hidden>'+
+    '</div><div class="sfoot"><button class="btn g" data-act="closeCrop">取消</button><button class="btn p" data-act="cropConfirm">截取框选区域</button></div></div></div>';
+  $('#host').innerHTML=html;
+  document.body.style.overflow='hidden';
+  var wrap=$('#cropWrap'),box=$('#cropBox');
+  var start=null;
+  function getPos(e){
+    var r=wrap.getBoundingClientRect();
+    var cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    var cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return {x:Math.max(0,Math.min(r.width,cx)),y:Math.max(0,Math.min(r.height,cy)),w:r.width,h:r.height};
+  }
+  function down(e){e.preventDefault();var p=getPos(e);start=p;box.style.display='block';box.style.left=p.x+'px';box.style.top=p.y+'px';box.style.width='0px';box.style.height='0px'}
+  function move(e){if(!start)return;e.preventDefault();var p=getPos(e);var x0=Math.min(start.x,p.x),y0=Math.min(start.y,p.y),w=Math.abs(p.x-start.x),h=Math.abs(p.y-start.y);box.style.left=x0+'px';box.style.top=y0+'px';box.style.width=w+'px';box.style.height=h+'px';S.crop.box={x0:x0,y0:y0,x1:x0+w,y1:y0+h,rw:p.w,rh:p.h}}
+  function up(e){start=null}
+  wrap.addEventListener('mousedown',down);wrap.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
+  wrap.addEventListener('touchstart',down,{passive:false});wrap.addEventListener('touchmove',move,{passive:false});wrap.addEventListener('touchend',up);
+}
+function cropConfirm(){
+  if(!S.crop||!S.crop.box||!window._ocrImg){toast('请先在图上拖动框选球图区域');return}
+  var b=S.crop.box,img=window._ocrImg;
+  var r=img.width/b.rw;
+  var x=b.x0*r,y=b.y0*r,w=(b.x1-b.x0)*r,h=(b.y1-b.y0)*r;
+  var cv=document.createElement('canvas');
+  var scale=Math.min(1,360/Math.max(w,h));
+  cv.width=Math.max(1,Math.round(w*scale));cv.height=Math.max(1,Math.round(h*scale));
+  cv.getContext('2d').drawImage(img,x,y,w,h,0,0,cv.width,cv.height);
+  var url=cv.toDataURL('image/jpeg',0.85);
+  S.ocr.blocks[S.crop.bi].items[S.crop.ii].thumb=url;
+  S.crop=null;
+  renderOcrSheet();
+  toast('已截取球图');
+}
+function pickOcrThumbUpload(bi,ii){
+  var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('capture','environment');
+  inp.onchange=function(){
+    var f=inp.files[0];if(!f)return;
+    compress(f,600,0.82).then(function(url){
+      if(S.ocr&&S.ocr.blocks[bi]&&S.ocr.blocks[bi].items[ii]){S.ocr.blocks[bi].items[ii].thumb=url;S.crop=null;renderOcrSheet();toast('已换球图')}
+    }).catch(function(){toast('图片处理失败')});
+  };
+  inp.click();
+}
+
+/* ===== 剪贴板/实况文本兜底 ===== */
+function normLine(s){return String(s||'').replace(/\u3000/g,' ').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/([\u4e00-\u9fa5])\s+(?=[\u4e00-\u9fa5])/g,'$1').replace(/^[\s.·•\-—_]+/,'').replace(/\s+/g,' ').trim()}
+function stripTi(s){return String(s||'').replace(/^(?:TI\s*NS|TINS|T1NS|TI|AN\s+)\s*/i,'').replace(/([\u4e00-\u9fa5])\s+(?=[\u4e00-\u9fa5])/g,'$1').trim()}
+var NOISE_RE=/^(订单中心|全部|待付款|待发货|待收货|待评价|已完成|已取消|返回|首页|购物车|我的|微店|确认收货|查看物流|申请退款|联系卖家|再次购买|加入购物车|商品总价|运费|优惠|店铺优惠|红包|积分|实付款|合计|总计|总价|应付|付款时间|下单时间|订单编号|订单号|发货时间|收货地址|备注|更多|继续逛逛|取消订单|提醒发货|修改地址|删除订单|再来一单|评价|晒单|退款\/售后|交易关闭|已发货|待发货|待收货|已签收|已完成|交易成功|配送中|已揽收|待成团|待付款|规格|选款|颜色|分类|款式|型号|尺码|口味|尺寸|拍此项默认接受以上须知|默认接受以上须知)$/;
+function isNoise(t){return NOISE_RE.test(String(t||'').trim())}
+function cleanShopName(t){
+  var s=String(t||'').replace(/[>＞›»]+$/,'').replace(/^从/,'').replace(/(已发货|待发货|待收货|已签收|已完成|交易成功|待付款|交易关闭|配送中|已揽收)$/,'').trim();
+  // 店铺行可能是“-桐-（手作球”：括号里的“手作球”是经营类目，不应被当成店名。
+  if(/[（(]/.test(s)&&!/[）)]/.test(s))s=s.replace(/[（(][^（）()]*$/,'').trim();
+  // 只清理开头的装饰符号；结尾短横线可能是店名的一部分，不能删掉。
+  s=s.replace(/^[-—·\s]+/,'').trim();
+  return s;
+}
+function isGenericTitle(s){var t=stripTi(normLine(s)).replace(/\s+/g,'');if(!t)return true;if(/^(正价球球|正价球|福利球|回购礼|满赠球|盲盒|球球|捏捏|手作球|合集)$/.test(t))return true;if(/^20\d{2}[./-]\d{1,2}[./-]\d{1,2}.*合集$/.test(t))return true;if(/^合集/.test(t))return true;return false}
+function isStrengthText(s){return /肌(无|中|大)力|巨力|[1-7]\s*级|未设置/.test(String(s||''))}
+function cleanName(s){var t=stripTi(normLine(s));t=t.replace(/^【[^】]*】/,'').trim();if(/须知|拍此项默认/.test(t))return '';t=t.replace(/[¥￥Y]\s*\d+(?:\.\d+)?/g,'').replace(/[x×*]\s*\d+/g,'').trim();t=t.replace(/^(正价球球|正价球|福利球|回购礼|满赠球)\s*/,'').trim();if(t.indexOf('正价球球')>=0&&t.length>4)t=t.replace(/正价球球/g,'').trim();if(!t||isGenericTitle(t))return '';return t}
+function isValidName(s){var t=stripTi(normLine(s));if(!t||t.length<2||t.length>50)return false;if(isNoise(t))return false;if(/须知|拍此项默认/.test(t))return false;if(/^[¥￥Y\d.\s×xX*\-]+$/.test(t))return false;if(/^(总价|实付|合计|总计|应付)/.test(t))return false;if(/^20\d{2}[./-]\d{1,2}[./-]\d{1,2}$/.test(t))return false;return true}
+function isOrderChromeLine(s){
+  var t=normLine(s||'');
+  if(!t)return true;
+  if(isNoise(t))return true;
+  // 日期合集是商品分组标题，不能被当作页面噪音直接删除，否则会误生成球名。
+  if(/^(?:[\d.\s]*)(?:20\d{2}[./-]\d{1,2}[./-]\d{1,2}|[\d.]{8,})(?:\s*合集)?/.test(t)&&/合集/.test(t))return false;
+  if(/^(订单中心|全部|待付款|待发货|待收货|待评价|已完成|已取消|返回|首页|购物车|我的|微店|确认收货|查看物流|申请退款|联系卖家|再次购买|加入购物车|商品总价|运费|优惠|店铺优惠|红包|积分|实付款|合计|总计|总价|应付|付款时间|下单时间|订单编号|订单号|发货时间|收货地址|备注|更多|继续逛逛|取消订单|提醒发货|修改地址|删除订单|再来一单|评价|晒单|退款\/售后|交易关闭|配送中|已揽收|待成团|规格|选款|颜色|分类|款式|型号|尺码|口味|尺寸)/.test(t))return true;
+  if(/拍此项|默认接受|须知|售前|客服登记|包邮|发货|快递|签收|物流|退款|售后|评价|优惠券|满减|折扣|活动|库存|已售|月销|收藏|分享|购物车|立即购买|提交订单|确认订单/.test(t))return true;
+  if(/^[x×*]\s*\d+$/.test(t))return true;
+  if(/^20\d{2}[./-]\d{1,2}[./-]\d{1,2}$/.test(t))return true;
+  if(/^[¥￥Y]?\s*\d+(?:\.\d+)?\s*元?$/.test(t))return true;
+  return false;
+}
+function looksLikeShopLine(s){
+  var t=cleanShopName(normLine(s||''));
+  if(!t||t.length<2||t.length>30)return false;
+  if(/[¥￥Y\d]/.test(t))return false;
+  if(isOrderChromeLine(t))return false;
+  if(/球|手作|捏捏|订单|商品|价格|规格|款式|备注|地址|物流|快递|售后|退款|优惠|合计|总价|实付|付款|发货|收货|评价|客服|须知|拍此项|默认接受/.test(t))return false;
+  return true;
+}
+function parseOrderTextSmart(raw){
+  var lines=String(raw||'').replace(/\r/g,'').split('\n').map(normLine).filter(Boolean);
+  if(!lines.length)return [];
+  var blocks=[],cur=null;
+  function startBlock(shop){cur={store:cleanShopName(shop)||'未识别店铺',paid:null,date:today(),items:[]};blocks.push(cur);return cur}
+  function ensureBlock(){if(!cur)startBlock('未识别店铺');return cur}
+  var statusRe=/(已发货|待发货|待收货|已签收|已完成|交易成功|待付款|交易关闭|配送中|已揽收)$/;
+  var shopRe=/^(?:[-—·\s]*)(?:[^\s¥￥Y\d]{2,24}?)(?:\s*[（(][^）)]*[）)])?\s*(?:手作球|手作|球仓|捏捏|店铺|球铺|工作室|小店|手作店)?\s*[>＞›»]?$/;
+  function isShopLine(t){
+    t=cleanShopName(t);
+    if(!t||t.length<2||t.length>30)return false;
+    if(/[¥￥Y\d]/.test(t))return false;
+    if(isOrderChromeLine(t)||isGenericTitle(t))return false;
+    if(isSpecOnly(t)||isStrengthText(t))return false;
+    if(/^(订单中心|全部|待付款|待发货|待收货|待评价|已完成|已取消|确认收货|查看物流|联系卖家|更多|返回|搜索)/.test(t))return false;
+    if(/^(?:[（(]?)(?:售前|客服|须知|拍此项|默认接受|商品|规格|颜色|分类|款式|型号|尺码|口味|尺寸|数量|单价|总价|实付|合计|总计|应付|付款|下单|发货|收货|物流|快递|售后|退款|评价|优惠|运费)/.test(t))return false;
+    if(/^20\d{2}[./-]\d{1,2}[./-]\d{1,2}/.test(t))return false;
+    // 日期合集标题即使带“合集”，也不能作为店铺。
+    if(/^(?:[\d.\s]*)(?:20\d{2}[./-]\d{1,2}[./-]\d{1,2}|[\d.]{8,})/.test(t))return false;
+    if(/球名|商品名|店铺名称|买家|卖家|收货地址|订单编号/.test(t))return false;
+    if(/^[x×*]\s*\d+$/.test(t))return false;
+    // 订单页店铺行通常带右侧箭头，或明确包含手作/球仓/店铺等经营词。
+    var hasArrow=/[>＞›»]$/.test(t);
+    var hasShopWord=/手作球|手作|球仓|捏捏|球铺|工作室|小店|店铺|店$/.test(t);
+    if(!hasArrow&&!hasShopWord)return false;
+    return shopRe.test(t)||hasShopWord;
+  }
+  function isQuantityLine(t){return /^[x×*]\s*\d+$/.test(t)}
+  function isPriceLine(t){
+    if(/^(?:总价|实付|合计|总计|应付|付款金额)/.test(t))return false;
+    return /[¥￥Y]\s*\d+(?:\.\d+)?/.test(t)||/(?:^|\s)\d+\.\d{1,2}\s*元?$/.test(t);
+  }
+  function extractPrice(t){
+    var pm=t.match(/[¥￥Y]\s*(\d+(?:\.\d+)?)/);
+    if(pm)return parseFloat(pm[1]);
+    var m=t.match(/(\d+\.\d{1,2})\s*元?/);
+    return m?parseFloat(m[1]):null;
+  }
+  function extractQty(t){
+    var m=t.match(/[x×*]\s*(\d+)/);
+    return m?Math.max(1,parseInt(m[1],10)):1;
+  }
+  function cleanItemText(t){
+    t=stripTi(t);
+    t=t.replace(/^【[^】]*】/,'').replace(/^售前分享需要提前找客服登记[！!]?/,'').replace(/^[·•\-—\s]+/,'');
+    t=t.replace(/\s*[¥￥Y]\s*\d+(?:\.\d+)?\s*元?/g,' ').replace(/\s*\d+(?:\.\d+)?\s*元?/g,' ').replace(/[x×*]\s*\d+/g,' ');
+    return normLine(t).trim();
+  }
+  function isGenericItemTitle(t){
+    if(!t)return true;
+    if(isGenericTitle(t))return true;
+    if(/^(?:正价球球|正价球|福利球|回购礼|满赠球|盲盒|球球|合集|商品|规格|选款|颜色|分类|款式|型号|尺码|口味|尺寸)$/.test(t))return true;
+    if(/^(?:[\d.\s]*)(?:20\d{2}[./-]\d{1,2}[./-]\d{1,2}|[\d.]{8,})(?:\s*合集)?$/.test(t))return true;
+    if(/^(?:[\d.\s]*)(?:20\d{2}[./-]\d{1,2}[./-]\d{1,2}|[\d.]{8,})(?:\s*合集)?/.test(t)&&/合集/.test(t))return true;
+    return false;
+  }
+  function isSpecOnly(t){
+    return /^(?:年糕底|软乳酪|半胶|超厚糯|硬糯|糯糯|阻糯|肌中力|肌无力|肌大力|巨力|厚糯|薄糯|软胶|半软胶|奶油底|棉花糖底|麦芽糖底|流沙底|亮片底)$/.test(t)||/^[（(][^）)]+[）)]$/.test(t);
+  }
+  function splitNameSpec(t){
+    var s=cleanItemText(t);
+    var m=s.match(/^(.*?)[（(]([^（）()]+)[）)]\s*$/);
+    if(m&&m[1]&&m[1].trim())return {name:m[1].trim(),spec:m[2].trim()};
+    return {name:s,spec:''};
+  }
+  function parseItemLine(t){
+    var raw=cleanItemText(t);
+    if(!raw)return null;
+    // 日期合集是商品分组标题，不是球名；优先识别，避免被页面噪音规则删掉。
+    if(/^(?:[\d.\s]*)(?:20\d{2}[./-]\d{1,2}[./-]\d{1,2}|[\d.]{8,})(?:\s*合集)?/.test(raw)&&/合集/.test(raw))return {kind:'generic',text:raw};
+    if(isOrderChromeLine(raw)||isGenericItemTitle(raw))return null;
+    if(isSpecOnly(raw))return {kind:'spec',text:raw};
+    if(isStrengthText(raw))return {kind:'strength',text:raw};
+    var sp=splitNameSpec(raw);
+    if(!sp.name||sp.name.length<2||sp.name.length>50)return null;
+    if(/须知|拍此项|默认接受|客服登记|售前分享/.test(sp.name))return null;
+    return {kind:'name',text:sp.name,spec:sp.spec};
+  }
+  var shopIndex=[];
+  var totalLines=[];
+  for(var i=0;i<lines.length;i++){
+    var l=lines[i];
+    var total=l.match(/(?:总价|实付|合计|总计|应付|付款金额)[^\d]{0,10}[¥￥Y]?\s*(\d+(?:\.\d+)?)/);
+    if(total){ensureBlock().paid=parseFloat(total[1]);continue}
+    if(isShopLine(l)){
+      var shop=cleanShopName(l);
+      shopIndex.push({i:i,name:shop});
+      startBlock(shop);
+    }
+  }
+  // 店铺行若被 OCR 漏掉箭头/经营词，仍可按“状态词上方的短行”补识别。
+  for(var si=1;si<lines.length;si++){
+    var prev=lines[si-1],cur=lines[si];
+    if(/^(已发货|待发货|待收货|已签收|已完成|交易成功|待付款|交易关闭|配送中|已揽收)$/.test(cur)&&prev&&!isOrderChromeLine(prev)&&!isGenericItemTitle(prev)&&!isSpecOnly(prev)&&!isStrengthText(prev)&&!/[¥￥Y\d]/.test(prev)&&prev.length<=24){
+      var guessed=cleanShopName(prev);
+      if(guessed&&!shopIndex.some(function(x){return x.i===si-1})){
+        shopIndex.push({i:si-1,name:guessed});
+        startBlock(guessed);
+      }
+    }
+  }
+  shopIndex.sort(function(a,b){return a.i-b.i});
+  if(!shopIndex.length){
+    // 某些 OCR 会丢掉店铺行，但仍可按价格行建立“未识别店铺”。
+    for(var q=0;q<lines.length;q++){
+      if(isPriceLine(lines[q])){startBlock('未识别店铺');break}
+    }
+  }
+  function shopAt(idx){
+    var name='未识别店铺';
+    for(var s=0;s<shopIndex.length;s++){
+      if(shopIndex[s].i<=idx)name=shopIndex[s].name;else break;
+    }
+    return name;
+  }
+  function ensureBlockFor(shop){
+    for(var b=0;b<blocks.length;b++)if(blocks[b].store===shop)return blocks[b];
+    return startBlock(shop);
+  }
+  function addItem(anchor,price,qty,name,specs,strengths,generics,notes){
+    if(!name||name==='待填写球名')return;
+    var block=ensureBlockFor(shopAt(anchor.i));
+    var allSpecs=(specs||[]).slice();
+    var ownFill=allSpecs.map(guessFill).filter(Boolean)[0]||'';
+    var strength=mapStrength((strengths||[]).join(' ')+' '+allSpecs.join(' '),'');
+    var filling=ownFill||guessFill(name+' '+allSpecs.join(' '));
+    var noteParts=[];
+    allSpecs.forEach(function(g){if(g&&noteParts.indexOf(g)<0)noteParts.push(g)});
+    (generics||[]).forEach(function(g){if(noteParts.indexOf(g)<0)noteParts.push(g)});
+    (strengths||[]).forEach(function(g){if(noteParts.indexOf(g)<0)noteParts.push(g)});
+    (notes||[]).forEach(function(g){if(g&&g!==name&&noteParts.indexOf(g)<0)noteParts.push(g)});
+    var type=/配件|甘油|补充装|护理|工具/.test(name+' '+noteParts.join(' '))?'配件':'正价球';
+    block.items.push({name:name,unitPrice:price,qty:qty,type:type,status:'预售中',filling:filling,material:'',strength:strength,tags:[],note:noteParts.join(' · '),thumb:'',_lineIndex:anchor.i});
+  }
+  var priceAnchors=[];
+  for(var p=0;p<lines.length;p++){
+    if(isPriceLine(lines[p])){
+      var price=extractPrice(lines[p]);
+      if(price!=null&&price>0&&price<100000)priceAnchors.push({i:p,price:price,line:lines[p]});
+    }
+  }
+  if(!priceAnchors.length)return [];
+  for(var pi=0;pi<priceAnchors.length;pi++){
+    var anchor=priceAnchors[pi],idx=anchor.i;
+    var qty=extractQty(anchor.line);
+    if(!isQuantityLine(anchor.line)){
+      for(var d=1;d<=2;d++){
+        if(idx+d<lines.length&&isQuantityLine(lines[idx+d])){qty=extractQty(lines[idx+d]);break}
+        if(idx-d>=0&&isQuantityLine(lines[idx-d])){qty=extractQty(lines[idx-d]);break}
+      }
+    }
+    var names=[],specs=[],strengths=[],generics=[],notes=[];
+    var parsedCurrent=parseItemLine(anchor.line);
+    if(parsedCurrent){
+      if(parsedCurrent.kind==='name'){
+        names.push(parsedCurrent.text);
+        if(parsedCurrent.spec)specs.push(parsedCurrent.spec);
+      }else if(parsedCurrent.kind==='spec')specs.push(parsedCurrent.text);
+      else if(parsedCurrent.kind==='strength')strengths.push(parsedCurrent.text);
+    }
+    // 向上只扫描当前商品的标题/规格；遇到价格、数量、店铺、状态、按钮即停止。
+    for(var up=idx-1;up>=Math.max(0,idx-6);up--){
+      var u=lines[up];
+      if(isPriceLine(u)||isQuantityLine(u)||isShopLine(u)||statusRe.test(u)||/^(总价|实付|合计|总计|应付)/.test(u))break;
+      if(isOrderChromeLine(u))continue;
+      var pu=parseItemLine(u);
+      if(!pu)continue;
+      if(pu.kind==='name'){
+        if(names.indexOf(pu.text)<0)names.unshift(pu.text);
+        if(pu.spec&&specs.indexOf(pu.spec)<0)specs.push(pu.spec);
+      }else if(pu.kind==='spec'){if(specs.indexOf(pu.text)<0)specs.push(pu.text)}
+      else if(pu.kind==='strength'){if(strengths.indexOf(pu.text)<0)strengths.push(pu.text)}
+      else if(pu.kind==='generic'){if(generics.indexOf(pu.text)<0)generics.push(pu.text)}
+      else if(isGenericItemTitle(u))generics.push(u);
+    }
+    // 向下扫描灰色副标题、规格、数量；通用标题只作为备注，不能顶替具体球名。
+    for(var down=idx+1;down<=Math.min(lines.length-1,idx+5);down++){
+      var dn=lines[down];
+      if(isPriceLine(dn)||isShopLine(dn)||statusRe.test(dn)||/^(总价|实付|合计|总计|应付)/.test(dn))break;
+      if(isQuantityLine(dn))continue;
+      if(isOrderChromeLine(dn))continue;
+      var pd=parseItemLine(dn);
+      if(!pd){
+        if(isGenericItemTitle(dn))generics.push(dn);
+        continue;
+      }
+      if(pd.kind==='name'){
+        if(names.indexOf(pd.text)<0)names.push(pd.text);
+        if(pd.spec&&specs.indexOf(pd.spec)<0)specs.push(pd.spec);
+      }else if(pd.kind==='spec'){if(specs.indexOf(pd.text)<0)specs.push(pd.text)}
+      else if(pd.kind==='strength'){if(strengths.indexOf(pd.text)<0)strengths.push(pd.text)}
+      else if(pd.kind==='generic'){if(generics.indexOf(pd.text)<0)generics.push(pd.text)}
+    }
+    // 通用标题与具体名称同时出现时，只保留具体名称；通用标题进入备注。
+    if(names.length){
+      var chosen=names[0];
+      var restNames=names.slice(1);
+      restNames.forEach(function(n){if(notes.indexOf(n)<0)notes.push(n)});
+      addItem(anchor,anchor.price,qty,chosen,specs,strengths,generics,notes);
+    }
+  }
+  // 店铺按页面出现顺序排列，避免“王大锤”的商品因后续店铺补识别而排到前面。
+  blocks.sort(function(a,b){
+    var ai=a.items[0]&&a.items[0]._lineIndex!=null?a.items[0]._lineIndex:999999;
+    var bi=b.items[0]&&b.items[0]._lineIndex!=null?b.items[0]._lineIndex:999999;
+    return ai-bi;
+  });
+  return blocks.filter(function(b){return b.items.length>0});
+}
+
+function openTextOcr(){
+  var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">实况文本 / 粘贴订单文字</div><button class="ib" data-act="close">✕</button></div><div class="sbody"><p class="hint">相册打开截图 → 长按图片文字 → 拷贝 → 回这里点「读取剪贴板」，再点「解析并核对」。离线可用；球图可在核对页手动上传/拍。</p><div class="row" style="margin-bottom:8px"><button class="btn g" data-act="clipRead">📋 读取剪贴板</button></div><textarea class="inp" id="ocrTextArea" style="min-height:200px" placeholder="粘贴订单文字…"></textarea></div><div class="sfoot"><button class="btn g" data-act="close">取消</button><button class="btn p" data-act="ocrParse">解析并核对</button></div></div></div>';
+  $('#host').innerHTML=html;document.body.style.overflow='hidden';
+}
+function guessStoreFromRaw(raw){
+  var lines=String(raw||'').split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);
+  for(var i=0;i<Math.min(lines.length,12);i++){
+    var line=lines[i].replace(/[0-9\s¥￥,.，:：\-—_*#]/g,'');
+    if(line.length>=2&&line.length<=18&&!/^(订单|商品|合计|实付|付款|待付款|待发货|待收货|已完成|交易成功|店铺|店铺名称|收货地址|买家|卖家|备注|商品详情|全部|筛选|搜索|返回|分享|更多|保存|取消|确定)/.test(line))return line;
+  }
+  return '未识别店铺';
+}
+function fallbackItemsFromRaw(raw){
+  var text=String(raw||'').trim();
+  if(!text)return [];
+  var lines=text.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);
+  var items=[];
+  var noise=/^(订单|商品|合计|实付|付款|待付款|待发货|待收货|已完成|交易成功|收货地址|买家|卖家|备注|商品详情|全部|筛选|搜索|返回|分享|更多|保存|取消|确定|识别失败|错误信息|重新解析|手动记一笔|关闭|1:|2:|3:|4:|5:|6:|7:|8:|9:)/;
+  var label=/^(店铺|店名|店铺名称|商品|名称|球名|规格|数量|单价|价格|实付|合计|运费|备注|状态|付款|发货|收货|订单编号|订单号|下单时间|交易时间|购买时间|收货地址|买家|卖家|订单详情|商品详情)/;
+  var pending=null;
+  function pushPending(){
+    if(!pending)return;
+    var name=pending.name.trim();
+    if(name.length>=2){
+      items.push({
+        name:name.slice(0,80),
+        unitPrice:pending.price,
+        qty:pending.qty,
+        type:/配件|甘油|补充装|护理|工具/.test(pending.text)?'配件':'正价球',
+        status:'待核对',
+        filling:guessFill(pending.text),
+        material:'',
+        strength:mapStrength(0,pending.text),
+        tags:['图片识别待核对'],
+        note:'OCR 原文：'+pending.text.slice(0,180),
+        thumb:''
+      });
+    }
+    pending=null;
+  }
+  lines.forEach(function(line){
+    if(!line||noise.test(line))return;
+    if(!/[一-龥A-Za-z]/.test(line))return;
+    var priceMatch=line.match(/(?:¥|￥|单价|价格|实付|合计)?\s*([0-9]+(?:\.[0-9]{1,2})?)\s*(?:元|块)?/);
+    var qtyMatch=line.match(/[x×*]\s*([0-9]+)/i)||line.match(/数量[:：]?\s*([0-9]+)/);
+    var looksLikePriceOnly=!!priceMatch&&!/[一-龥A-Za-z]{2,}/.test(line.replace(/(?:¥|￥|单价|价格|实付|合计|元|块|数量|x|×|\*|[0-9.\s])/g,''));
+    var looksLikeLabel=label.test(line);
+    if((looksLikePriceOnly||looksLikeLabel)&&pending){
+      pending.text+=' '+line;
+      if(priceMatch&&!pending.price)pending.price=Number(priceMatch[1]);
+      if(qtyMatch)pending.qty=Math.max(1,Math.floor(Number(qtyMatch[1])));
+      return;
+    }
+    pushPending();
+    var name=line.replace(/(?:¥|￥)\s*[0-9]+(?:\.[0-9]{1,2})?\s*(?:元|块)?/g,' ')
+      .replace(/[x×*]\s*[0-9]+/gi,' ')
+      .replace(/(?:数量|单价|价格|实付|合计|规格|备注)[:：]?[^，,。；;]*/g,' ')
+      .replace(/\s+/g,' ').trim();
+    pending={name:name,price:priceMatch?Number(priceMatch[1]):0,qty:qtyMatch?Math.max(1,Math.floor(Number(qtyMatch[1]))):1,text:line};
+  });
+  pushPending();
+  return items.slice(0,80);
+}
+function openRawFix(raw,dataUrl,errMsg){
+  S.rawFix={raw:raw||'',dataUrl:dataUrl||''};
+  var hasRaw=!!String(raw||'').trim();
+  var fallbackItems=fallbackItemsFromRaw(raw);
+  var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">'+(errMsg?'识别结果待核对':'识别结果需要核对')+'</div><button class="ib" data-act="close">✕</button></div><div class="sbody">'+
+    (errMsg?'<div class="panel"><h4>错误信息</h4><p class="hint" style="white-space:pre-wrap">'+esc(errMsg)+'</p></div>':'')+
+    '<p class="hint">'+(hasRaw?'下面是本次识别到的原始文字。可直接改字后重新解析；如果订单结构不完整，也可以先按识别行录入。':'本次没有拿到可编辑文字。请改用 iPhone 实况文本复制，或手动粘贴订单文字。')+'</p>'+
+    '<textarea class="inp" id="rawFixText" style="min-height:220px;font-size:12px" placeholder="粘贴实况文本或修改识别文字…">'+esc(raw||'')+'</textarea>'+
+    '<div class="row" style="margin-top:10px">'+(dataUrl?'<button class="btn g" data-act="rawSaveImg">把这张图存为待补</button>':'')+'<button class="btn g" data-act="rawManual">手动记一笔</button></div>';
+  if(fallbackItems.length){
+    html+='<div class="tool" style="margin-top:12px"><div class="ttitle">按识别文字生成的 '+fallbackItems.length+' 条待核对记录</div><p class="hint">球名、价格和数量可直接修改；确认后先入库，再补分类、状态和球图。</p><div id="rawFallbackList">'+
+      fallbackItems.map(function(it,i){
+        return '<div class="card" style="margin:8px 0;padding:10px"><div class="row"><input class="inp" data-rf="name" data-i="'+i+'" value="'+esc(it.name)+'" style="flex:1"><input class="inp" data-rf="unitPrice" data-i="'+i+'" type="number" min="0" step="0.01" value="'+it.unitPrice+'" style="width:92px"></div><div class="row" style="margin-top:8px"><input class="inp" data-rf="qty" data-i="'+i+'" type="number" min="1" step="1" value="'+it.qty+'" style="width:82px"><select class="inp" data-rf="status" data-i="'+i+'" style="flex:1">'+STATUSES.map(function(s){return '<option '+(s===it.status?'selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select></div><div class="hint" style="margin-top:6px">'+esc(it.note)+'</div></div>';
+      }).join('')+'</div></div>';
+  }
+  html+='</div><div class="sfoot"><button class="btn g" data-act="close">关闭</button><button class="btn g" data-act="rawFallbackSave">先录入待核对</button><button class="btn p" data-act="rawReparse">重新解析</button></div></div></div>';
+  $('#host').innerHTML=html;document.body.style.overflow='hidden';
+}
+function openOcrPreview(blocks,rawText){S.ocr={blocks:blocks,cur:0,raw:rawText||''};renderOcrSheet();document.body.style.overflow='hidden'}
+function renderOcrSheet(){
+  var o=S.ocr;if(!o)return;
+  var b=o.blocks[o.cur];
+  var html='<div class="mask"><div class="sheet"><div class="shead"><div class="stitle">核对识别结果</div><button class="ib" data-act="close">✕</button></div><div class="sbody">'+
+    '<div class="otabs">'+o.blocks.map(function(x,i){return '<span class="otab '+(i===o.cur?'on':'')+'" data-act="ocrTab" data-i="'+i+'">'+esc(x.store||('订单'+(i+1)))+'('+(x.items?x.items.length:0)+')</span>'}).join('')+'</div>'+
+    '<div class="row" style="margin:8px 0"><button class="btn g" data-act="ocrAddBlock">＋ 新增订单</button><button class="btn g" data-act="ocrDeleteBlock">删除本单</button></div>'+
+    (o.raw?'<details style="margin-bottom:10px"><summary style="font-size:12px;color:var(--ink2)">查看识别原始文字</summary><pre style="white-space:pre-wrap;font-size:11px;background:#fff;padding:8px;border-radius:10px;max-height:160px;overflow:auto;border:1px solid var(--line)">'+esc(o.raw)+'</pre></details>':'')+
+    '<div class="f2"><div class="f"><label>店铺</label><input class="inp" id="ocrStore" value="'+esc(b.store)+'"></div><div class="f"><label>实付（总价）</label><input class="inp" id="ocrPaid" type="number" value="'+(b.paid!=null?b.paid:'')+'"></div></div>'+
+    '<div class="f"><label>购买日期</label><input class="inp" id="ocrDate" type="date" value="'+esc(b.date||today())+'"></div>'+
+    '<div class="f"><label>球（点击左侧图可重新框选或上传球图）</label>'+
+    b.items.map(function(it,i){
+      var warn=(!it.name||it.name==='待填写球名')?' warn':'';
+      return '<div class="bit" data-orow="'+i+'">'+
+        '<div class="bhead"><span class="bidx">'+(i+1)+'</span><div class="bslot" data-act="ocrThumb" data-i="'+i+'">'+(it.thumb?'<img src="'+it.thumb+'">':'🖼<br>球图')+'</div><input class="inp'+warn+'" data-of="name" placeholder="球名" value="'+esc(it.name)+'"><button class="ib" data-act="ocrDelRow" data-i="'+i+'">🗑</button></div>'+
+        '<div class="f2"><div class="f"><label>标价</label><input class="inp" data-of="unitPrice" type="number" value="'+esc(it.unitPrice)+'"></div><div class="f"><label>数量</label><input class="inp" data-of="qty" type="number" value="'+esc(it.qty)+'"></div></div>'+
+        '<div class="f2"><div class="f"><label>类型</label><select class="inp" data-of="type">'+TYPES.map(function(t){return '<option '+(it.type===t?'selected':'')+'>'+t+'</option>'}).join('')+'</select></div><div class="f"><label>状态</label><select class="inp" data-of="status">'+STATUSES.map(function(t){return '<option '+(it.status===t?'selected':'')+'>'+t+'</option>'}).join('')+'</select></div></div>'+
+        '<div class="f2"><div class="f"><label>填充物</label><input class="inp" data-of="filling" value="'+esc(it.filling||'')+'"></div><div class="f"><label>材质</label><select class="inp" data-of="material"><option value="">未选</option>'+MATERIALS.map(function(t){return '<option '+(it.material===t?'selected':'')+'>'+t+'</option>'}).join('')+'</select></div></div>'+
+        '<div class="f2"><div class="f"><label>肌力</label><select class="inp" data-of="strength">'+[0,1,2,3,4,5,6,7].map(function(n){return '<option value="'+n+'" '+(Number(it.strength)===n?'selected':'')+'>'+(n===0?'未设置':n+' 级')+'</option>'}).join('')+'</select></div><div class="f"><label>备注</label><input class="inp" data-of="note" value="'+esc(it.note||'')+'"></div></div>'+
+      '</div>';
+    }).join('')+'</div>'+
+    '<button class="mini" data-act="ocrAddRow">＋ 加一行</button>'+
+    '<p class="hint">自动裁不准的球图，点左侧小图可重新框选或直接上传/拍球图。保存后首页卡片墙与店铺订单里都会显示球的样子。</p>'+
+    '</div><div class="sfoot"><button class="btn g" data-act="close">取消</button><button class="btn p" data-act="saveOcr">确认入库</button></div></div></div>';
+  $('#host').innerHTML=html;
+}
+function readOcrInputs(){var o=S.ocr;if(!o)return;var b=o.blocks[o.cur];var st=$('#ocrStore');if(st)b.store=st.value;var pd=$('#ocrPaid');if(pd)b.paid=pd.value===''?null:Math.max(0,num(pd.value));var dt=$('#ocrDate');if(dt)b.date=dt.value||today();$$('#host [data-orow]').forEach(function(el){var i=Number(el.dataset.orow),it=b.items[i];if(!it)return;$$('[data-of]',el).forEach(function(inp){var f=inp.dataset.of,v=inp.value;if(f==='unitPrice')v=Math.max(0,num(v));else if(f==='qty')v=Math.max(1,Math.floor(num(v,1)));else if(f==='strength')v=num(v);it[f]=v})})}
+function saveOcr(){readOcrInputs();var o=S.ocr;var now=Date.now(),items=[];o.blocks.forEach(function(b){if(!b.items.length)return;var orderId=uid();b.items.forEach(function(it){items.push({id:uid(),orderId:orderId,store:(b.store||'').trim(),buyDate:b.date||today(),orderPaid:b.paid,orderNo:'',orderSeconds:'',shipDate:'',name:(it.name||'').trim()||'未命名',type:it.type||'正价球',unitPrice:Math.max(0,num(it.unitPrice)),qty:Math.max(1,Math.floor(num(it.qty,1))),filling:it.filling||'',material:it.material||'',category:'',tags:[],strength:num(it.strength),status:it.status||'预售中',note:it.note||'',photos:(it.thumb?[it.thumb]:[]),coverPhoto:0,referenceDays:null,sealedAt:'',lastPlayed:'',fav:false,sellPrice:null,sellDate:'',createdAt:now,updatedAt:now})})});if(!items.length){toast('没有可入库的球');return}putMany(items).then(reload).then(function(){closeSheet();toast('已入库 '+items.length+' 条')})}
+function savePhotoRecord(dataUrl){var now=Date.now();var it={id:uid(),orderId:uid(),store:'',buyDate:today(),orderPaid:null,orderNo:'',orderSeconds:'',shipDate:'',name:'待补充球名',type:'正价球',unitPrice:0,qty:1,filling:'',material:'',category:'',tags:[],strength:0,status:'预售中',note:'由图片直接保存，待补球名',photos:[dataUrl],coverPhoto:0,referenceDays:null,sealedAt:'',lastPlayed:'',fav:false,sellPrice:null,sellDate:'',createdAt:now,updatedAt:now};return putItem(it).then(reload).then(function(){closeSheet();toast('图片已保存，点卡片可补球名')})}
+function imgOnlySave(file){if(!file)return;toast('保存图片中…');compress(file,1000,0.72).then(function(url){return savePhotoRecord(url)}).catch(function(){toast('存图失败')})}
+
+function reload(){return allItems().then(function(items){S.items=items.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});render()})}
+function delItemsWithUndo(ids){var backup=S.items.filter(function(it){return ids.indexOf(it.id)>=0});if(!backup.length)return;delItems(ids).then(reload).then(function(){if(S.undo)clearTimeout(S.undo.timer);S.undo={backup:backup,timer:setTimeout(function(){S.undo=null;hideUndo()},8000)};showUndo('已删除 '+backup.length+' 条')})}
+function undoDel(){if(!S.undo)return;clearTimeout(S.undo.timer);putMany(S.undo.backup).then(reload).then(function(){S.undo=null;hideUndo();toast('已恢复')})}
+function batchArrive(orderId){var items=S.items.filter(function(it){return it.orderId===orderId&&it.status==='预售中'});if(!items.length){toast('没有预售中的球');return}items.forEach(function(it){it.status='未拆封';it.updatedAt=Date.now()});putMany(items).then(reload).then(function(){toast('已把 '+items.length+' 条标为未拆封')})}
+function playItem(id){var it=S.items.filter(function(x){return x.id===id})[0];if(!it)return;it.lastPlayed=today();if(it.status==='预售中'||it.status==='未拆封'){it.status='已拆封';if(!it.sealedAt)it.sealedAt=today()}it.updatedAt=Date.now();putItem(it).then(reload).then(function(){closeSheet();toast('已标记把玩')})}
+function favItem(id){var it=S.items.filter(function(x){return x.id===id})[0];if(!it)return;it.fav=!it.fav;it.updatedAt=Date.now();putItem(it).then(reload).then(function(){closeSheet();toast(it.fav?'已收藏':'已取消收藏')})}
+function editOrder(oid){var items=S.items.filter(function(it){return it.orderId===oid});if(!items.length)return;var f=items[0];openSheet({orderId:oid,store:f.store||'',buyDate:f.buyDate||today(),orderPaid:(f.orderPaid!=null)?String(f.orderPaid):'',orderNo:f.orderNo||'',orderSeconds:f.orderSeconds||'',shipDate:f.shipDate||'',bits:items.map(function(it){return {id:it.id,name:it.name||'',type:it.type||'正价球',unitPrice:it.unitPrice,qty:it.qty,filling:it.filling||'',material:it.material||'',category:it.category||'',tags:it.tags||[],strength:it.strength||0,status:it.status||'预售中',note:it.note||'',photos:it.photos||[],coverPhoto:0,referenceDays:it.referenceDays||'',sealedAt:it.sealedAt||'',lastPlayed:it.lastPlayed||'',fav:!!it.fav,sellPrice:it.sellPrice||'',sellDate:it.sellDate||'',createdAt:it.createdAt}}),editing:true,oldIds:items.map(function(it){return it.id})})}
+
+function decodeText(buf){var text=new TextDecoder('utf-8').decode(buf);if(text.indexOf('\uFFFD')>=0){try{text=new TextDecoder('gbk').decode(buf)}catch(e){}}return text}
+function parseCSV(text){var rows=[],cur='',row=[],q=false;for(var i=0;i<text.length;i++){var c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else{if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(c!=='\r')cur+=c}}if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+var HEADER_ALIAS={'店铺':'store','店名':'store','store':'store','日期':'buyDate','购买日期':'buyDate','buyDate':'buyDate','实付':'orderPaid','orderPaid':'orderPaid','订单号':'orderNo','orderNo':'orderNo','名称':'name','球名':'name','name':'name','标价':'unitPrice','单价':'unitPrice','unitPrice':'unitPrice','数量':'qty','qty':'qty','状态':'status','status':'status','类型':'type','type':'type','标签':'tags','tags':'tags','填充物':'filling','filling':'filling','材质':'material','material':'material','肌力':'strength','strength':'strength','备注':'note','note':'note'};
+function rowsToItems(rows,hasHeader){var header,data;if(hasHeader){header=rows[0].map(function(h){var k=h.trim();return HEADER_ALIAS[k]||k});data=rows.slice(1)}else{header=['store','buyDate','orderPaid','orderNo','name','unitPrice','qty','status','type','tags','filling','material','strength','note'];data=rows}return data.filter(function(r){return r.some(function(c){return (c||'').trim()})}).map(function(r){var o={};header.forEach(function(h,i){o[h]=(r[i]||'').trim()});var on=o.orderNo||'';return {id:uid(),orderId:on?('ord-'+on):('solo-'+uid()),store:o.store||'',buyDate:o.buyDate||today(),orderPaid:o.orderPaid?Math.max(0,num(o.orderPaid)):null,orderNo:on,orderSeconds:'',shipDate:'',name:o.name||'未命名',type:TYPES.indexOf(o.type)>=0?o.type:'正价球',unitPrice:Math.max(0,num(o.unitPrice)),qty:Math.max(1,Math.floor(num(o.qty,1))),filling:o.filling||'',material:MATERIALS.indexOf(o.material)>=0?o.material:'',category:'',tags:o.tags?o.tags.split(/[|,，、]/).map(function(s){return s.trim()}).filter(Boolean):[],strength:num(o.strength),status:STATUSES.indexOf(o.status)>=0?o.status:'预售中',note:o.note||'',photos:[],coverPhoto:0,referenceDays:null,sealedAt:'',lastPlayed:'',fav:false,sellPrice:null,sellDate:'',createdAt:Date.now(),updatedAt:Date.now()}})}
+function importItems(items){if(!items.length){toast('没有可导入的数据');return}var exist={};S.items.forEach(function(it){exist[[it.name,it.buyDate,it.unitPrice,it.qty].join('|')]=1});var fresh=items.filter(function(it){return !exist[[it.name,it.buyDate,it.unitPrice,it.qty].join('|')]});if(!fresh.length){toast('全部重复，已跳过');return}putMany(fresh).then(reload).then(function(){toast('已导入 '+fresh.length+' 条')})}
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function exportCSV(){var cols=['orderId','store','buyDate','orderPaid','orderNo','name','type','unitPrice','qty','filling','material','category','tags','strength','status','note','sellPrice','sellDate'];var rows=[cols.join(',')];S.items.forEach(function(it){rows.push(cols.map(function(c){var v=it[c];if(c==='tags')v=(it.tags||[]).join('|');if(v==null)v='';v=String(v).replace(/"/g,'""');if(/[",\n]/.test(v))v='"'+v+'"';return v}).join(','))});download(new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),'手作球仓库-'+today()+'.csv');toast('CSV 已导出')}
+function tpl(){var cols=['orderId','store','buyDate','orderPaid','orderNo','name','type','unitPrice','qty','filling','material','category','tags','strength','status','note'];download(new Blob(['\ufeff'+cols.join(',')+'\r\n'],{type:'text/csv;charset=utf-8'}),'手作球仓库-导入模板.csv');toast('模板已下载')}
+function backup(light){var data=S.items.map(function(it){return light?Object.assign({},it,{photos:[]}):it});var payload={app:'handball-vault',version:VER,light:light,exportedAt:new Date().toISOString(),items:data};download(new Blob([JSON.stringify(payload)],{type:'application/json'}),'手作球仓库-'+(light?'轻量':'完整')+'备份-'+today()+'.json');localStorage.setItem('hb-last-backup',String(Date.now()));toast('已导出备份')}
+function restore(file){file.text().then(function(text){var data=JSON.parse(text),items=Array.isArray(data)?data:data.items;if(!Array.isArray(items))throw new Error('格式错误');if(!confirm('读取到 '+items.length+' 条记录，合并到当前数据？'))return;return putMany(items.map(function(it){return Object.assign({},it,{updatedAt:Date.now()})}))}).then(function(){return reload()}).then(function(){toast('恢复完成')}).catch(function(e){toast('恢复失败：'+e.message)})}
+function calcTier(price,qty,full,off,gift){var total=qty+gift,pay=price*qty;if(full>0&&qty>=full)pay=pay*(off/10);return {total:total,pay:r2(pay),avg:total>0?r2(pay/total):0}}
+
+document.addEventListener('click',function(e){
+  if(e.target.classList&&e.target.classList.contains('mask')){closeSheet();return}
+  var t=e.target.closest('[data-act]');if(!t)return;
+  var act=t.dataset.act;
+  if(act==='view'){S.view=t.dataset.v;S.group=null;render();window.scrollTo(0,0);return}
+  if(act==='newOrder'){S.group=null;openSheet(newDraft());return}
+  if(act==='close'){closeSheet();return}
+  if(act==='closeCrop'){S.crop=null;if(S.ocr)renderOcrSheet();else closeSheet();return}
+  if(act==='installPwa'){showInstallHelp();return}
+  if(act==='about'){openAbout();return}
+  if(act==='settings'){openSettings();return}
+  if(act==='saveSettings'){var om=$('#cfgOcrMode');S.cfg.ocrMode=om?om.value:'auto';saveCfg();closeSheet();toast('识别设置已保存');render();return}
+  if(act==='filter'){openFilter();return}
+  if(act==='homeMode'){S.homeMode=S.homeMode==='group'?'wall':'group';render();return}
+  if(act==='dim'){S.dim=t.dataset.v;S.group=null;render();return}
+  if(act==='group'){S.group=t.dataset.key;render();window.scrollTo(0,0);return}
+  if(act==='back'){S.group=null;render();return}
+  if(act==='item'){openItem(t.dataset.id);return}
+  if(act==='photo'){$('#vimg').src=t.dataset.src;$('#viewer').classList.add('show');return}
+  if(act==='setStatus'){S.status=t.dataset.v;S.group=null;closeSheet();render();return}
+  if(act==='setTag'){S.tag=t.dataset.v;S.group=null;closeSheet();render();return}
+  if(act==='setSort'){S.sort=t.dataset.v;closeSheet();render();return}
+  if(act==='toggleFavOnly'){S.favOnly=!S.favOnly;closeSheet();render();return}
+  if(act==='batchArrive'){batchArrive(t.dataset.oid);return}
+  if(act==='editOrder'){closeSheet();editOrder(t.dataset.oid);return}
+  if(act==='delOrder'){var oid=t.dataset.oid,ids=S.items.filter(function(it){return it.orderId===oid}).map(function(it){return it.id});if(ids.length&&confirm('删除整单 '+ids.length+' 条？8秒内可撤销')){closeSheet();delItemsWithUndo(ids)}return}
+  if(act==='delItem'){var id=t.dataset.id;if(confirm('删除这颗球？8秒内可撤销')){closeSheet();delItemsWithUndo([id])}return}
+  if(act==='undo'){undoDel();return}
+  if(act==='playItem'){playItem(t.dataset.id);return}
+  if(act==='favItem'){favItem(t.dataset.id);return}
+  if(act==='sell'){openSell();return}
+  if(act==='sellCheck'){var sid=t.dataset.id,s=S.sell;if(s.ids.indexOf(sid)>=0)s.ids=s.ids.filter(function(x){return x!==sid});else s.ids.push(sid);return}
+  if(act==='saveSell'){saveSell();return}
+  if(act==='addBit'){readSheetInputs();S.sheet.draft.bits.push(newBit());renderSheet();return}
+  if(act==='delBit'){readSheetInputs();var bi=Number(t.dataset.i);if(S.sheet.draft.bits.length<=1){toast('至少保留一颗');return}S.sheet.draft.bits.splice(bi,1);renderSheet();return}
+  if(act==='toggleTag'){readSheetInputs();var ti=Number(t.dataset.i),tg=t.dataset.t,b=S.sheet.draft.bits[ti];if(!b)return;b.tags=b.tags||[];if(b.tags.indexOf(tg)>=0)b.tags=b.tags.filter(function(x){return x!==tg});else b.tags.push(tg);renderSheet();return}
+  if(act==='addPhoto'){pickPhoto(Number(t.dataset.i),t.dataset.mode);return}
+  if(act==='delPhoto'){readSheetInputs();var pi=Number(t.dataset.pi),pb=S.sheet.draft.bits[Number(t.dataset.i)];if(!pb)return;pb.photos.splice(pi,1);renderSheet();return}
+  if(act==='saveDraft'){saveDraft();return}
+  if(act==='aiPick'){var aiInput=$('#aiFile');if(aiInput){aiInput.value='';aiInput.click()}return}
+  if(act==='imgOnlyPick'){$('#imgOnlyFile').click();return}
+  if(act==='textOcr'){openTextOcr();return}
+  if(act==='ocrModeLocal'){S.cfg.ocrMode='local';saveCfg();render();toast('已切换为仅本地 OCR');return}
+  if(act==='ocrModeCloud'){S.cfg.ocrMode='cloud';saveCfg();render();toast('已切换为仅云端模型');return}
+  if(act==='ocrModeAuto'){S.cfg.ocrMode='auto';saveCfg();render();toast('已切换为自动模式');return}
+  if(act==='clipRead'){if(!navigator.clipboard||!navigator.clipboard.readText){toast('当前环境不支持读取剪贴板，请长按粘贴');return}navigator.clipboard.readText().then(function(txt){var ta=$('#ocrTextArea');if(ta)ta.value=txt;if(txt&&txt.trim())toast('已读取剪贴板');else toast('剪贴板是空的')}).catch(function(){toast('读取失败，请长按粘贴')});return}
+  if(act==='ocrParse'){var ta=$('#ocrTextArea'),txt=ta?ta.value:'';if(!txt.trim()){toast('先粘贴订单文字');return}var blocks=parseOrderTextSmart(txt);if(!blocks.length){openRawFix(txt,'','没解析出订单，可修改文字后重试或手动记一笔');return}openOcrPreview(blocks,txt);return}
+  if(act==='rawReparse'){var rf=$('#rawFixText'),rv=rf?rf.value:'';if(!rv.trim()){toast('先粘贴或修改文字');return}var rb=parseOrderTextSmart(rv);if(rb.length){openOcrPreview(rb,rv)}else{openRawFix(rv,S.rawFix&&S.rawFix.dataUrl,'已保留文字，但标准订单结构仍未识别；可直接修改，或使用“先录入待核对”')}return}
+  if(act==='rawFallbackSave'){
+    var rawText=$('#rawFixText')?$('#rawFixText').value:((S.rawFix&&S.rawFix.raw)||'');
+    var rows=[];
+    $$('[data-rf]').forEach(function(el){
+      var i=Number(el.dataset.i),f=el.dataset.rf;
+      if(!rows[i])rows[i]={};
+      rows[i][f]=el.value;
+    });
+    var items=[];
+    rows.forEach(function(r){
+      if(!r||!String(r.name||'').trim())return;
+      items.push({id:uid(),orderId:uid(),store:guessStoreFromRaw(rawText),buyDate:today(),orderPaid:null,orderNo:'',orderSeconds:'',shipDate:'',name:String(r.name).trim(),type:'正价球',unitPrice:Math.max(0,num(r.unitPrice)),qty:Math.max(1,Math.floor(num(r.qty,1))),filling:guessFill(r.name),material:'',category:'',tags:['图片识别待核对'],strength:0,status:STATUSES.indexOf(r.status)>=0?r.status:'待核对',note:'由图片 OCR 兜底录入，请核对球名、价格、数量和分类。',photos:(S.rawFix&&S.rawFix.dataUrl?[S.rawFix.dataUrl]:[]),coverPhoto:0,referenceDays:null,sealedAt:'',lastPlayed:'',fav:false,sellPrice:null,sellDate:'',createdAt:Date.now(),updatedAt:Date.now()});
+    });
+    if(!items.length){toast('没有可录入的识别行');return}
+    putMany(items).then(reload).then(function(){closeSheet();toast('已录入 '+items.length+' 条待核对记录')});
+    return;
+  }
+  if(act==='rawManual'){var rfd=S.rawFix&&S.rawFix.dataUrl;closeSheet();var d=newDraft();if(rfd)d.bits[0].photos=[rfd];openSheet(d);return}
+  if(act==='rawSaveImg'){var imgd=S.rawFix&&S.rawFix.dataUrl;if(imgd)savePhotoRecord(imgd);return}
+  if(act==='ocrThumb'){openCropper(Number(t.dataset.i));return}
+  if(act==='cropUpload'){pickOcrThumbUpload(S.crop?S.crop.bi:S.ocr.cur,S.crop?S.crop.ii:0);return}
+  if(act==='cropConfirm'){cropConfirm();return}
+  if(act==='ocrTab'){readOcrInputs();S.ocr.cur=Number(t.dataset.i);renderOcrSheet();return}
+  if(act==='ocrAddBlock'){readOcrInputs();S.ocr.blocks.push({store:'',paid:null,date:today(),items:[]});S.ocr.cur=S.ocr.blocks.length-1;renderOcrSheet();return}
+  if(act==='ocrDeleteBlock'){readOcrInputs();if(S.ocr.blocks.length<=1){toast('至少保留一个订单');return}if(!confirm('删除当前订单及其识别结果？'))return;S.ocr.blocks.splice(S.ocr.cur,1);S.ocr.cur=Math.min(S.ocr.cur,S.ocr.blocks.length-1);renderOcrSheet();return}
+  if(act==='ocrDelRow'){readOcrInputs();var oi=Number(t.dataset.i);S.ocr.blocks[S.ocr.cur].items.splice(oi,1);renderOcrSheet();return}
+  if(act==='ocrAddRow'){readOcrInputs();S.ocr.blocks[S.ocr.cur].items.push({name:'',unitPrice:0,qty:1,type:'正价球',status:'预售中',filling:'',material:'',strength:0,tags:[],note:'',thumb:''});renderOcrSheet();return}
+  if(act==='saveOcr'){saveOcr();return}
+  if(act==='importPaste'){var pv=$('#paste').value;if(!pv.trim()){toast('先粘贴内容');return}var rows=parseCSV(pv.replace(/\t/g,','));var hasHeader=rows.length&&rows[0].some(function(c){return /[^\d.\s]/.test(c)&&HEADER_ALIAS[c.trim()]});importItems(rowsToItems(rows,hasHeader));$('#paste').value='';return}
+  if(act==='importFile'){$('#fileInput').click();return}
+  if(act==='csv'){exportCSV();return}
+  if(act==='tpl'){tpl();return}
+  if(act==='backLight'){backup(true);return}
+  if(act==='backFull'){backup(false);return}
+  if(act==='restore'){$('#restoreFile').click();return}
+  if(act==='clearAll'){if(confirm('清空本机全部记录？不可恢复。建议先备份。'))clearAll().then(reload).then(function(){toast('已清空')});return}
+  if(act==='calcGo'){var price=Math.max(0,num($('#cp').value)),qty=Math.max(1,Math.floor(num($('#cq').value,1))),a=calcTier(price,qty,num($('#af').value),num($('#ao').value,10),num($('#ag').value)),b=calcTier(price,qty,num($('#bf').value),num($('#bo').value,10),num($('#bg').value)),best=a.avg<=b.avg?'A':'B';$('#cout').innerHTML='<div class="cout"><div class="cline"><span>A 档 · 到手 '+a.total+' 颗</span><b>实付 '+money(a.pay)+' · 均价 '+money(a.avg)+'</b></div><div class="cline"><span>B 档 · 到手 '+b.total+' 颗</span><b>实付 '+money(b.pay)+' · 均价 '+money(b.avg)+'</b></div><div class="cbest">'+best+' 档更划算 · 均价 '+money(best==='A'?a.avg:b.avg)+'</div></div>';return}
+});
+$('#viewer').addEventListener('click',function(){$('#viewer').classList.remove('show')});
+document.addEventListener('input',function(e){if(e.target.id==='kw'){S.kw=e.target.value.trim();S.group=null;if(S.view==='home')$('#view').innerHTML=homeHTML()}});
+document.addEventListener('change',function(e){
+  if(e.target.id==='aiFile'){var af=e.target.files[0];if(af)runAiOcr(af);e.target.value=''}
+  if(e.target.id==='imgOnlyFile'){var imf=e.target.files[0];if(imf)imgOnlySave(imf);e.target.value=''}
+  if(e.target.id==='cropFile'){var cf=e.target.files[0];if(!cf)return;compress(cf,600,0.82).then(function(url){if(S.crop&&S.ocr){S.ocr.blocks[S.crop.bi].items[S.crop.ii].thumb=url;S.crop=null;renderOcrSheet();toast('已上传球图')}else if(S.ocr){S.ocr.blocks[S.ocr.cur].items[0].thumb=url;renderOcrSheet()}});e.target.value=''}
+  if(e.target.id==='fileInput'){var f=e.target.files[0];if(!f)return;f.arrayBuffer().then(function(buf){var text=decodeText(buf);if(/\.json$/i.test(f.name)){var data=JSON.parse(text),items=Array.isArray(data)?data:data.items;if(!Array.isArray(items))throw new Error('格式错误');importItems(items)}else{var rows=parseCSV(text);var hasHeader=rows.length&&rows[0].some(function(c){return /[^\d.\s]/.test(c)&&HEADER_ALIAS[c.trim()]});importItems(rowsToItems(rows,hasHeader))}}).catch(function(err){toast('导入失败：'+err.message)});e.target.value=''}
+  if(e.target.id==='restoreFile'){var rf=e.target.files[0];if(rf)restore(rf);e.target.value=''}
+});
+window.addEventListener('error',function(e){var v=document.getElementById('view');if(v&&!v.innerHTML){v.innerHTML='<div class="empty"><div class="big">⚠️</div><h3>启动出错</h3><p>'+esc(e.message||'脚本未完整加载')+'</p></div>'}});
+try{render()}catch(e){}
+openDB().then(reload).then(function(){
+  var last=Number(localStorage.getItem('hb-last-backup')||0);
+  if(S.items.length>=5&&(!last||(Date.now()-last)/86400000>7)){setTimeout(function(){if(confirm('很久没备份了。数据只在这台手机上，ship.page 换链接不会跟着走。现在去备份？'))backup(false)},1200)}
+}).catch(function(){useLS=true;reload()});
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "shouzuo-ball-warehouse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "手作球小仓库 PWA + 豆包视觉识别代理",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2"
+  }
+}
